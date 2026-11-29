@@ -4,6 +4,7 @@ export const categories = [
   "Data Analytics",
   "Machine Learning",
   "Numerical Methods",
+  "AI & Automation",
 ] as const;
 export type Category = Exclude<(typeof categories)[number], "All">;
 export type Visual =
@@ -20,10 +21,12 @@ export type Visual =
   | "poverty"
   | "calories"
   | "interpolation"
-  | "airflow";
+  | "airflow"
+  | "simpleagent";
 export interface Project {
   slug: string;
   title: string;
+  subtitle?: string;
   category: Category;
   secondaryFocus: string;
   summary: string;
@@ -45,82 +48,52 @@ export interface Project {
 // Curated public order also drives numbering, static routes, sitemap, and next-project links.
 export const projects: Project[] = [
   {
-    "slug": "travel-booking-analytics",
-    "title": "Travel Booking Data Warehouse",
-    "category": "Data Engineering",
-    "eyebrow": "From raw events to reliable answers",
-    "summary": "An end-to-end data warehousing project transforming synthetic travel-booking data into reliable analytical models and an interactive BI dashboard.",
-    "problem": "Duplicate events, late booking updates, and invalid records make consistent booking and cancellation reporting difficult. A fictional travel platform provides a practical setting for designing reliable analytics.",
-    "approach": [
-      "Define one latest-valid booking per fact row and explicit metric contracts.",
-      "Load synthetic CSV batches with Python, then validate and transform inside SQLite using SQL.",
-      "Model customer history with SCD Type 2, route updates with Type 1, and booking facts in a star schema.",
-      "Quarantine invalid records, support safe retries and late-dependency repair, and surface quality checks in Streamlit."
+    slug: "apache-airflow-etl-pipeline",
+    title: "Apache Airflow ETL Pipeline",
+    category: "Data Engineering",
+    secondaryFocus: "Workflow Orchestration / Data Integration",
+    eyebrow: "Three formats, one analytical table",
+    summary: "A data engineering project orchestrating toll transaction ETL workflows using Apache Airflow, integrating multi-format extraction, data quality validation, and SQLite-based analytical storage.",
+    problem: "Vehicle, toll plaza, and payment details are spread across CSV, TSV, and fixed-width files. These records need to match correctly before they can form a reliable table for SQL analysis.",
+    approach: [
+      "Orchestrate nine processing tasks with an Apache Airflow DAG and three parallel extraction branches.",
+      "Check shared transaction details and row counts before combining the three source files by row position.",
+      "Standardize vehicle types and reject duplicate IDs, missing fields, invalid dates, and invalid numeric values.",
+      "Replace records transactionally in SQLite, then analyze them with SQL; test repeat runs and rejection of incorrect data using Bash/Python tests.",
+      "Configure daily scheduling, one retry after five minutes, one active run, and no historical catchup; configure GitHub Actions tests and syntax checks."
     ],
-    "architecture": [
-      "Synthetic CSV batches",
-      "Python ingestion",
-      "Raw event history",
-      "SQL validation + quarantine",
-      "Star schema + KPI views",
-      "Streamlit / Plotly"
-    ],
-    "outcome": "The documented deterministic run produces 3,400 unique bookings from 3,563 raw booking versions, with three quarantined versions. The repository includes 33 automated tests and a dashboard with business filters and pipeline monitoring.",
-    "limitations": "All data is synthetic. Booking value is not recognized revenue. SQLite is a local warehouse simulator; this project does not implement production CDC, distributed processing, or enterprise access controls.",
-    "technologies": [
-      "Python",
-      "SQL",
-      "SQLite",
-      "Streamlit",
-      "Plotly"
-    ],
-    "repositoryUrl": "https://github.com/Farscent/Travel-Booking-Data-Warehouse",
-    "demoUrl": "https://travel-booking-datawarehouse.streamlit.app",
-    "image": "warehouse",
-    "featured": true,
-    "status": "Independent project · Synthetic data",
-    "sourceReviewed": "2026-11-19",
-    "secondaryFocus": "Data Warehousing & Business Intelligence"
+    architecture: ["Unpack source archive", "CSV / TSV / fixed-width extraction", "Validate matching rows", "Combine nine fields", "Transform vehicle types", "Validate final records", "Transactional SQLite load", "SQL analysis"],
+    outcome: "The README documents two separate checks: a local Bash/Python run loaded 10,000 course-dataset records, while a live local Airflow run completed all nine tasks with three generated sample transactions. Automated tests cover successful and repeat runs, mismatched rows, and incorrect transformations.",
+    limitations: "A local learning project adapted from an IBM Skills Network lab. The 10,000-record dataset was tested with the local runner, not through Airflow. Daily scheduling reprocesses an existing archive; it does not collect new daily files or implement incremental CDC. Processing uses local files on one machine, not a distributed or production cloud platform. Hosted GitHub Actions execution has not yet been verified in the README.",
+    technologies: ["Apache Airflow", "Python", "Bash", "SQLite", "SQL", "GitHub Actions"],
+    repositoryUrl: "https://github.com/Farscent/apache-airflow-etl-pipeline",
+    image: "airflow", featured: true, status: "Local learning project", sourceReviewed: "2026-11-26"
   },
   {
-    "slug": "nexahub-marketing",
-    "title": "NexaHub Marketing Performance Dashboard",
-    "category": "Data Engineering",
-    "eyebrow": "A clearer view of acquisition",
-    "summary": "A business intelligence project connecting marketing lead data with advertising spend through BigQuery analytical models and interactive Looker Studio reporting.",
-    "problem": "Lead acquisition and monthly advertising spend need consistent definitions and a shared reporting grain to compare channel efficiency without misleading cost-per-lead calculations.",
-    "approach": [
-      "Prepare and validate lead and spend inputs in Google Sheets before manual BigQuery imports.",
-      "Aggregate both inputs to month and channel before a FULL OUTER JOIN, preserving unmatched records.",
-      "Define paid CPL from summed spend and paid leads, retaining missing spend as NULL.",
-      "Build channel filters and complete-month reporting in Looker Studio and manually reconcile totals."
+    slug: "simpleagent",
+    title: "SimpleAgent",
+    subtitle: "The Daily Dish — Rule-Based Multi-Agent Assistant",
+    category: "AI & Automation",
+    secondaryFocus: "Natural Language Processing / Multi-Agent Systems",
+    eyebrow: "One conversation, specialized sources",
+    summary: "A rule-based multi-agent assistant combining natural-language routing, document retrieval, weather API integration, and session memory in an interactive Streamlit application.",
+    problem: "How can understandable Python rules route natural-language questions to specialized weather and restaurant components, retrieve relevant information, and retain useful context for follow-up questions?",
+    approach: [
+      "Normalize queries and apply rule-based routing to specialized weather and restaurant agents, with clarification for unsupported or ambiguous questions.",
+      "Retrieve current weather through OpenWeather using Requests, with HTTPS, timeouts, API error handling, and city selection from questions.",
+      "Extract restaurant FAQ question-and-answer pairs from PDF text with PyMuPDF, then rank matches using Scikit-learn TF-IDF vectorization and cosine similarity.",
+      "Keep limited session-based conversational memory for context-aware follow-up questions, including the last successful weather city.",
+      "Present conversations, suggested questions, weather metrics, and optional retrieval explanations in Streamlit; test routing, retrieval, memory, API behavior, and interface interactions with Pytest."
     ],
-    "architecture": [
-      "Google Sheets",
-      "Preparation + manual import",
-      "BigQuery source tables",
-      "SQL analytical views",
-      "Looker Studio"
-    ],
-    "outcome": "For the documented March–May 2026 sample, the report reconciles 30 leads, 14 paid-channel leads, and $7,900 in spend. Paid CPL is $564.29. Google Ads had lower CPL than LinkedIn in this small sample; lead quality requires further analysis.",
-    "limitations": "The full source register is not committed. Findings are descriptive, not measured business impact. Imports and reconciliation are manual; monthly spend does not support accurate partial-month CPL.",
-    "technologies": [
-      "Google Sheets",
-      "BigQuery",
-      "SQL",
-      "Looker Studio"
-    ],
-    "repositoryUrl": "https://github.com/Farscent/NexaHub-Marketing-Performance-Dashboard",
-    "demoUrl": "https://datastudio.google.com/reporting/75eefa77-a75c-403f-9579-2e3bc702f48b",
-    "image": "dashboard",
-    "featured": true,
-    "status": "Business intelligence project",
-    "sourceReviewed": "2026-11-19",
-    "screenshot": {
-      "url": "/images/projects/nexahub.png",
-      "alt": "NexaHub Looker Studio marketing performance dashboard from the project README"
-    },
-    "secondaryFocus": "Business Intelligence"
+    architecture: ["Streamlit conversation interface", "Query normalization", "Rule-based router", "Weather agent / OpenWeather API", "Restaurant agent / PDF FAQ / TF-IDF + cosine similarity", "Temporary session memory"],
+    outcome: "The repository documents 72 passing local tests covering weather responses and failures, PDF parsing, retrieval, routing, memory, and Streamlit interactions. All 13 code cells in the enhanced notebook executed successfully. The retrieval evaluation uses a small synthetic dataset, not a validated real-restaurant benchmark.",
+    limitations: "A learning project extended from an IBM lab. It uses Python rules and document retrieval, not ChatGPT, Gemini, other LLMs, LangChain, CrewAI, or autonomous generative agents. TF-IDF can miss unfamiliar wording; cosine similarity is word overlap, not a correctness probability. Memory is temporary within the active session. Weather requires an API key, and FAQ retrieval requires an authorized text-based PDF. It cannot make reservations or check table availability. There is no verified public deployment URL; real API, actual-document retrieval, and desktop/mobile validation remain further work in the repository.",
+    technologies: ["Python", "Streamlit", "Scikit-learn", "TF-IDF", "Cosine Similarity", "PyMuPDF", "Requests", "Pytest"],
+    repositoryUrl: "https://github.com/Farscent/SimpleAgent",
+    image: "simpleagent",
+    featured: true,
+    status: "Rule-based assistant · Local learning project",
+    sourceReviewed: "2026-11-29"
   },
   {
     "slug": "regional-fiscal-analytics",
@@ -154,7 +127,7 @@ export const projects: Project[] = [
     ],
     "repositoryUrl": "https://github.com/Farscent/Data-Analysis-Techfest2025",
     "image": "fiscal",
-    "featured": false,
+    "featured": true,
     "status": "Competition · First Place",
     "sourceReviewed": "2026-11-19",
     "secondaryFocus": "Data Science & Public Policy"
@@ -193,7 +166,7 @@ export const projects: Project[] = [
     ],
     "repositoryUrl": "https://github.com/Farscent/Maternal-Health-Risk-Prediction-for-Early-Pregnancy-Risk-Screening",
     "image": "health",
-    "featured": false,
+    "featured": true,
     "status": "NTU GEM Trailblazer 2026 · Team study",
     "sourceReviewed": "2026-11-19",
     "secondaryFocus": "Applied Data Science"
@@ -229,7 +202,7 @@ export const projects: Project[] = [
     ],
     "repositoryUrl": "https://github.com/Farscent/IBM-Employee-Attrition-Prediction",
     "image": "attrition",
-    "featured": false,
+    "featured": true,
     "status": "GCI Global 2025 · Student project",
     "sourceReviewed": "2026-11-19",
     "secondaryFocus": "Predictive Analytics"
@@ -267,10 +240,50 @@ export const projects: Project[] = [
     ],
     "repositoryUrl": "https://github.com/Farscent/Classifying-and-Clustering-Productive-Study-Cafes-in-Yogyakarta",
     "image": "cafes",
-    "featured": false,
+    "featured": true,
     "status": "Data science study",
     "sourceReviewed": "2026-11-19",
     "secondaryFocus": "Clustering & Recommendation Analysis"
+  },
+  {
+    "slug": "nexahub-marketing",
+    "title": "NexaHub Marketing Performance Dashboard",
+    "category": "Data Engineering",
+    "eyebrow": "A clearer view of acquisition",
+    "summary": "A business intelligence project connecting marketing lead data with advertising spend through BigQuery analytical models and interactive Looker Studio reporting.",
+    "problem": "Lead acquisition and monthly advertising spend need consistent definitions and a shared reporting grain to compare channel efficiency without misleading cost-per-lead calculations.",
+    "approach": [
+      "Prepare and validate lead and spend inputs in Google Sheets before manual BigQuery imports.",
+      "Aggregate both inputs to month and channel before a FULL OUTER JOIN, preserving unmatched records.",
+      "Define paid CPL from summed spend and paid leads, retaining missing spend as NULL.",
+      "Build channel filters and complete-month reporting in Looker Studio and manually reconcile totals."
+    ],
+    "architecture": [
+      "Google Sheets",
+      "Preparation + manual import",
+      "BigQuery source tables",
+      "SQL analytical views",
+      "Looker Studio"
+    ],
+    "outcome": "For the documented March–May 2026 sample, the report reconciles 30 leads, 14 paid-channel leads, and $7,900 in spend. Paid CPL is $564.29. Google Ads had lower CPL than LinkedIn in this small sample; lead quality requires further analysis.",
+    "limitations": "The full source register is not committed. Findings are descriptive, not measured business impact. Imports and reconciliation are manual; monthly spend does not support accurate partial-month CPL.",
+    "technologies": [
+      "Google Sheets",
+      "BigQuery",
+      "SQL",
+      "Looker Studio"
+    ],
+    "repositoryUrl": "https://github.com/Farscent/NexaHub-Marketing-Performance-Dashboard",
+    "demoUrl": "https://datastudio.google.com/reporting/75eefa77-a75c-403f-9579-2e3bc702f48b",
+    "image": "dashboard",
+    "featured": false,
+    "status": "Business intelligence project",
+    "sourceReviewed": "2026-11-19",
+    "screenshot": {
+      "url": "/images/projects/nexahub.png",
+      "alt": "NexaHub Looker Studio marketing performance dashboard from the project README"
+    },
+    "secondaryFocus": "Business Intelligence"
   },
   {
     slug: "stockscope",
@@ -391,25 +404,41 @@ export const projects: Project[] = [
     image: "interpolation", featured: false, status: "Numerical computing study", sourceReviewed: "2026-11-26"
   },
   {
-    slug: "apache-airflow-etl-pipeline",
-    title: "Apache Airflow ETL Pipeline",
-    category: "Data Engineering",
-    secondaryFocus: "Workflow Orchestration / Data Integration",
-    eyebrow: "Three formats, one analytical table",
-    summary: "A data engineering project orchestrating toll transaction ETL workflows using Apache Airflow, with multi-format ingestion, data validation, and SQLite-based analytical storage.",
-    problem: "Vehicle, toll plaza, and payment details are spread across CSV, TSV, and fixed-width files. These records need to match correctly before they can form a reliable table for SQL analysis.",
-    approach: [
-      "Orchestrate nine processing tasks with an Apache Airflow DAG and three parallel extraction branches.",
-      "Check shared transaction details and row counts before combining the three source files by row position.",
-      "Standardize vehicle types and reject duplicate IDs, missing fields, invalid dates, and invalid numeric values.",
-      "Replace records transactionally in SQLite, then analyze them with SQL; test repeat runs and rejection of incorrect data using Bash/Python tests.",
-      "Configure daily scheduling, one retry after five minutes, one active run, and no historical catchup; configure GitHub Actions tests and syntax checks."
+    "slug": "travel-booking-analytics",
+    "title": "Travel Booking Data Warehouse",
+    "category": "Data Engineering",
+    "eyebrow": "From raw events to reliable answers",
+    "summary": "An end-to-end data warehousing project transforming synthetic travel-booking data into reliable analytical models and an interactive BI dashboard.",
+    "problem": "Duplicate events, late booking updates, and invalid records make consistent booking and cancellation reporting difficult. A fictional travel platform provides a practical setting for designing reliable analytics.",
+    "approach": [
+      "Define one latest-valid booking per fact row and explicit metric contracts.",
+      "Load synthetic CSV batches with Python, then validate and transform inside SQLite using SQL.",
+      "Model customer history with SCD Type 2, route updates with Type 1, and booking facts in a star schema.",
+      "Quarantine invalid records, support safe retries and late-dependency repair, and surface quality checks in Streamlit."
     ],
-    architecture: ["Unpack source archive", "CSV / TSV / fixed-width extraction", "Validate matching rows", "Combine nine fields", "Transform vehicle types", "Validate final records", "Transactional SQLite load", "SQL analysis"],
-    outcome: "The README documents two separate checks: a local Bash/Python run loaded 10,000 course-dataset records, while a live local Airflow run completed all nine tasks with three generated sample transactions. Automated tests cover successful and repeat runs, mismatched rows, and incorrect transformations.",
-    limitations: "A local learning project adapted from an IBM Skills Network lab. The 10,000-record dataset was tested with the local runner, not through Airflow. Daily scheduling reprocesses an existing archive; it does not collect new daily files or implement incremental CDC. Processing uses local files on one machine, not a distributed or production cloud platform. Hosted GitHub Actions execution has not yet been verified in the README.",
-    technologies: ["Apache Airflow", "Python", "Bash", "SQLite", "SQL", "GitHub Actions"],
-    repositoryUrl: "https://github.com/Farscent/apache-airflow-etl-pipeline",
-    image: "airflow", featured: false, status: "Local learning project", sourceReviewed: "2026-11-26"
+    "architecture": [
+      "Synthetic CSV batches",
+      "Python ingestion",
+      "Raw event history",
+      "SQL validation + quarantine",
+      "Star schema + KPI views",
+      "Streamlit / Plotly"
+    ],
+    "outcome": "The documented deterministic run produces 3,400 unique bookings from 3,563 raw booking versions, with three quarantined versions. The repository includes 33 automated tests and a dashboard with business filters and pipeline monitoring.",
+    "limitations": "All data is synthetic. Booking value is not recognized revenue. SQLite is a local warehouse simulator; this project does not implement production CDC, distributed processing, or enterprise access controls.",
+    "technologies": [
+      "Python",
+      "SQL",
+      "SQLite",
+      "Streamlit",
+      "Plotly"
+    ],
+    "repositoryUrl": "https://github.com/Farscent/Travel-Booking-Data-Warehouse",
+    "demoUrl": "https://travel-booking-datawarehouse.streamlit.app",
+    "image": "warehouse",
+    "featured": false,
+    "status": "Independent project · Synthetic data",
+    "sourceReviewed": "2026-11-19",
+    "secondaryFocus": "Data Warehousing & Business Intelligence"
   }
 ];

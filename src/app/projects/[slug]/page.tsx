@@ -67,6 +67,7 @@ export default async function ProjectPage({
           {project.title}
           <span className="blue">.</span>
         </h1>
+        {project.subtitle && <p className="project-subtitle">{project.subtitle}</p>}
         <p className="case-summary">{project.summary}</p>
         <div className="case-header-bottom">
           <span className="case-status">

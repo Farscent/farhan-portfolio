@@ -2,6 +2,7 @@ import { useId } from "react";
 import type { Visual } from "@/data/projects";
 
 const descriptions: Record<Visual, string> = {
+  simpleagent: "A central conversation window connects through small rule-routing nodes to a sun-and-cloud weather branch and a restaurant FAQ document branch. A dotted return path and stacked notes evoke temporary session memory, not a generative language model.",
   interpolation: "A fragmented black-and-white pixel field resolves into an ordered intensity composition, with a blue straight segment and vermilion quadratic curve representing interpolation methods.",
   airflow: "Three source streams converge through a directed acyclic graph, a transformation stage, and quality checkpoints into a relational database. A conceptual map of toll-data processing.",
   stocks: "A rising and falling blue price ribbon crosses candlestick forms and offset revenue bars on a market grid: a conceptual financial print, without measured values.",
@@ -25,6 +26,44 @@ const orange = "#f26332";
 // Original vector print studies. Positions and forms are compositional, never measured data.
 function Artwork({ variant, pattern }: { variant: Visual; pattern: string }) {
   switch (variant) {
+    case "simpleagent":
+      return <>
+        <rect width="1000" height="640" fill="#e8e5dd" />
+        <circle cx="780" cy="140" r="230" fill={paper} />
+        <rect x="65" y="460" width="220" height="130" fill={`url(#${pattern})`} />
+        <g fill="none" stroke={ink} strokeWidth="2">
+          <path d="M545 310H620V155H730M620 310V463H735" />
+          <path d="M770 555H600V570H395V490" stroke={blue} strokeDasharray="4 9" />
+        </g>
+        <g transform="translate(95 115) rotate(-4 215 180)">
+          <rect x="15" y="18" width="435" height="355" fill={blue} />
+          <rect width="435" height="355" fill={paper} stroke={ink} strokeWidth="2" />
+          <path d="M0 47H435" stroke={ink} strokeWidth="2" />
+          {[24,42,60].map(x => <circle key={x} cx={x} cy="24" r="4" fill={x===24?orange:blue} />)}
+          <path d="M35 88H304V154H105L76 178V154H35Z" fill={blue} />
+          <path d="M60 111H264M60 130H219" stroke={paper} strokeWidth="3" />
+          <path d="M120 196H397V264H355V287L324 264H120Z" fill={orange} />
+          <path d="M145 220H367M145 239H309" stroke={ink} strokeWidth="3" />
+          <path d="M35 311H345M365 300L379 312L365 324" stroke={blue} strokeWidth="2" />
+        </g>
+        <g transform="translate(746 70)">
+          <circle cx="74" cy="65" r="40" fill={orange} />
+          <g stroke={orange} strokeWidth="2"><path d="M74 5V-10M74 140V125M14 65H-1M149 65H134M31 22L20 11M117 22L128 11" /></g>
+          <path d="M15 111C-10 111-10 73 15 73C17 32 78 32 83 72C119 58 139 111 104 111Z" fill={paper} stroke={blue} strokeWidth="2" />
+          <path d="M18 143H122M18 155H87" stroke={ink} strokeWidth="2" />
+        </g>
+        <g transform="translate(746 350) rotate(7 80 100)">
+          <path d="M12 12H169V210H12Z" fill={blue} />
+          <path d="M0 0H120L156 36V198H0Z" fill={paper} stroke={ink} strokeWidth="2" />
+          <path d="M120 0V36H156" stroke={ink} strokeWidth="2" />
+          <circle cx="34" cy="49" r="13" fill={orange} />
+          <path d="M61 44H100M61 55H118M23 88H131M23 102H113M23 132H130M23 146H97M23 174H120" stroke={blue} strokeWidth="3" />
+          <path d="M15 80H139V111H15Z" stroke={orange} strokeWidth="2" />
+        </g>
+        {[[620,155],[620,310],[620,463]].map(([x,y],i)=><g key={i}><circle cx={x} cy={y} r="13" fill={i===1?orange:paper} stroke={ink} strokeWidth="2" /><circle cx={x} cy={y} r="3" fill={ink} /></g>)}
+        <g transform="translate(390 525)"><path d="M14 0H100V52H14M7 7H93V59H7" stroke={blue} strokeWidth="2" /><rect y="14" width="86" height="52" fill={paper} stroke={blue} strokeWidth="2" /><path d="M15 32H68M15 44H52" stroke={orange} strokeWidth="2" /></g>
+        <path d="M76 60H246M76 73H181" stroke={ink} strokeWidth="2" />
+      </>;
     case "interpolation":
       return <>
         <rect width="1000" height="640" fill="#e8e5dd" />

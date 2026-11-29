@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { motion } from "motion/react";
 import Link from "next/link";
 import { ArrowUpRight, Github } from "lucide-react";
@@ -10,13 +10,12 @@ import { EditorialGallery } from "./editorial-gallery";
 
 export function Projects() {
   const [category, setCategory] = useState<(typeof categories)[number]>("All");
-  const [expanded, setExpanded] = useState(false);
-  const expandControl = useRef<HTMLButtonElement>(null);
   const reduced = useMotionPreference();
   const filtered = projects.filter(
     (project) => category === "All" || project.category === category,
   );
-  const visible = category === "All" && !expanded ? filtered.slice(0, 6) : filtered;
+  const visible = filtered.filter(project => project.featured);
+  const galleryProjects = filtered.filter(project => !project.featured);
   return (
     <section className="section work-section" id="work">
       <div className="container">
@@ -24,7 +23,7 @@ export function Projects() {
           number="02"
           label="Selected work"
           title="Things I’ve been building."
-          description="Twelve projects spanning data engineering, analytics, machine learning, and numerical methods."
+          description="Thirteen projects spanning data engineering, analytics, machine learning, numerical methods, and AI & automation."
         />
         <div className="project-toolbar">
           <div
@@ -44,7 +43,7 @@ export function Projects() {
             ))}
           </div>
           <span className="project-count" aria-live="polite">
-            {visible.length === filtered.length ? `${String(filtered.length).padStart(2, "0")} projects` : `${visible.length} of ${filtered.length} projects`}
+            {String(filtered.length).padStart(2, "0")} projects
           </span>
         </div>
         <motion.div
@@ -56,7 +55,7 @@ export function Projects() {
           transition={{ duration: reduced ? 0 : 0.35, ease: [0.16, 1, 0.3, 1] }}
         >
           {visible.map((project) => (
-            <Reveal key={project.slug} className={`project-entry project-entry-${project.image} ${project.featured ? "project-featured" : "project-compact"}`}>
+            <Reveal key={project.slug} className={`project-entry project-entry-${project.image} ${projects.indexOf(project) < 2 ? "project-featured" : "project-compact"}`}>
               <article className="project-card">
                 <Link
                   href={`/projects/${project.slug}`}
@@ -87,6 +86,7 @@ export function Projects() {
                       {project.title}
                     </Link>
                   </h3>
+                  {project.subtitle && <p className="project-subtitle">{project.subtitle}</p>}
                   <p className="project-summary">{project.summary}</p>
                   <p className="project-approach">{project.secondaryFocus}</p>
                   <div className="tech-list">
@@ -125,22 +125,6 @@ export function Projects() {
         </motion.div>
         {category === "All" && (
           <div className="more-projects">
-            <button
-              ref={expandControl}
-              type="button"
-              className="button button-outline"
-              aria-expanded={expanded}
-              aria-controls="project-results"
-              onClick={() => {
-                if (expanded) {
-                  // Keep the focused control on screen as the gallery shrinks.
-                  requestAnimationFrame(() => expandControl.current?.scrollIntoView({ block: "center", behavior: reduced ? "instant" : "smooth" }));
-                }
-                setExpanded(value => !value);
-              }}
-            >
-              {expanded ? "Show fewer projects" : `View all ${projects.length} projects`}
-            </button>
             <a
               href="https://github.com/Farscent"
               target="_blank"
@@ -150,8 +134,8 @@ export function Projects() {
             </a>
           </div>
         )}
-        <noscript><nav aria-label="Complete project index"><p>Explore all twelve projects:</p><ul>{projects.map(project => <li key={project.slug}><Link href={`/projects/${project.slug}`}>{project.title}</Link></li>)}</ul></nav></noscript>
-        <EditorialGallery />
+        <noscript><nav aria-label="Complete project index"><p>Explore all {projects.length} projects:</p><ul>{projects.map(project => <li key={project.slug}><Link href={`/projects/${project.slug}`}>{project.title}</Link></li>)}</ul></nav></noscript>
+        {galleryProjects.length > 0 && <EditorialGallery key={`gallery-${category}`} selections={galleryProjects} />}
       </div>
     </section>
   );

@@ -17,9 +17,19 @@
 }
 /* Independent scale composes with the travel artwork's scroll-linked transform. */
 @media (prefers-reduced-motion: no-preference) {
-  .project-image-link:is(:hover, :focus-visible) .project-visual > svg { scale: 1.025; }
+  .project-image-link:is(:hover, :focus-visible) .project-visual > svg,
+  .gallery-project:is(:hover, :focus-visible) .project-visual > svg { scale: 1.025; }
+  .editorial-rail { scroll-behavior: smooth; }
 }
 .visual-large { max-height: 640px; }
+.project-subtitle { margin-top: 12px; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.gallery-project-summary { margin: 16px 0; font-size: 15px; line-height: 1.65; color: var(--muted); }
+.project-entry-simpleagent.project-featured .project-card { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+.project-entry-simpleagent .project-image-link { grid-column: 2; grid-row: 1; }
+.project-entry-simpleagent .project-editorial-copy { grid-column: 1; grid-row: 1; }
+@media (max-width: 767px) {
+  .project-entry-simpleagent .project-card { flex-direction: column; }
+}
 @media (prefers-reduced-motion: reduce) {
   .project-visual > svg { transition: none; }
   .project-image-link:is(:hover, :focus-visible) .project-visual > svg { transform: none; }

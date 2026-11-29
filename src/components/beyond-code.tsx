@@ -21,12 +21,6 @@ export function BeyondCode() {
           {interests.map((interest, index) => (
             <Reveal key={interest.id} delay={index * 0.08}>
               <article className={`interest-card interest-${interest.id}`}>
-                <div className="interest-header">
-                  <span>After hours · 0{index + 1}</span>
-                  <span className="interest-corner" aria-hidden="true">
-                    ＋
-                  </span>
-                </div>
                 <Reveal className="interest-illustration" kind="image">
                   <Image
                     src={interest.id === "anime" ? "/images/interests/anime-worldbuilding.svg" : "/images/interests/motorsport-engineering.svg"}
