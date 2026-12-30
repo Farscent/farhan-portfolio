@@ -7,8 +7,6 @@ export function BeyondCode() {
     <section id="beyond-code" className="section beyond-section">
       <div className="container">
         <SectionHeading
-          number="07"
-          label="Off the clock"
           title="Beyond the Code"
           description="There’s a person on the other side of all those notebooks."
         />

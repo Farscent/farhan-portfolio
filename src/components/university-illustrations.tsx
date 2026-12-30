@@ -11,6 +11,8 @@ const sage = "#728369";
 function Foliage({ x, y, scale = 1, fill = forest }: { x: number; y: number; scale?: number; fill?: string }) {
   return <g transform={`translate(${x} ${y}) scale(${scale})`}>
     <path d="M-76 33C-105 18-97-17-74-23C-87-51-56-76-35-66C-27-99 8-96 20-76C45-94 71-73 67-49C101-43 107-12 83 5C107 31 75 58 51 50C31 77-2 66-14 55C-43 73-76 62-76 33Z" fill={fill} />
+    <path d="M-74 12Q-92-13-62-31L-49-54Q-23-60-14-40L-3-78Q24-84 31-49L57-57Q75-34 60-16L83-7Q89 18 65 26L29 17Q12 45-13 29L-39 45Q-65 43-74 12Z" fill="#85936a" opacity=".24"/>
+    <path d="M-63 26L-48 16L-37 25M-22-42L-11-53L0-43M26-18L39-30L49-22M45 36L55 25L67 30M-26 43L-15 33L-4 42" stroke="#c0c3a0" strokeWidth="3" opacity=".27" fill="none"/>
     <path d="M-70-16C-51-22-37-12-30 1M-39-58C-21-55-16-37-18-21M22-63C15-40 23-28 41-25M61-29C47-12 49 1 62 12M-59 31C-33 16-20 26-16 39M4 9C27-4 40 10 38 32" fill="none" stroke="#b0b79a" strokeWidth="2" opacity=".35" />
   </g>;
 }
@@ -22,6 +24,8 @@ export function UGMEditorialIllustration() {
     <desc id={`${id}-desc`}>An original editorial interpretation of the supplied photograph: Balairung&apos;s long cream facade, tall central columns, seven arched entrances, red tiled roofs, campus trees, and Indonesian flag, seen from an oblique courtyard perspective.</desc>
     <defs>
       <pattern id={`${id}-paper`} width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".6" fill="#334c48" opacity=".13" /></pattern>
+      <linearGradient id={`${id}-facade`} x1="0" y1="0" x2=".8" y2="1"><stop stopColor="#f4eed8"/><stop offset=".48" stopColor="#dfd6b9"/><stop offset="1" stopColor="#b7b39b"/></linearGradient>
+      <linearGradient id={`${id}-recess`} x1="0" y1="0" x2="0" y2="1"><stop stopColor="#343d35"/><stop offset=".45" stopColor="#66705a"/><stop offset="1" stopColor="#a39e81"/></linearGradient>
       <pattern id={`${id}-tiles`} width="13" height="9" patternUnits="userSpaceOnUse" patternTransform="skewY(6)"><path d="M0 0H13M0 9H13M3 0L5 9M10 0L12 9" fill="none" stroke="#edb29a" strokeWidth=".75" opacity=".45" /></pattern>
       <clipPath id={`${id}-roof`}><path d="M75 294L170 251L455 287L544 272L724 310L1109 397L1130 423L719 356L447 324L75 318Z" /></clipPath>
     </defs>
@@ -35,10 +39,19 @@ export function UGMEditorialIllustration() {
     <path d="M55 654L107 601L1109 617L1156 680L690 704Z" fill="#536d59" opacity=".2" />
 
     {/* Receding wings and deep open corridors. */}
-    <path d="M100 309L458 345V635L100 662Z" fill="#d7d3b9" />
-    <path d="M715 349L1103 414V654L715 629Z" fill="#dcd8c0" />
-    <path d="M113 343L451 374V567L113 586Z" fill="#465447" />
-    <path d="M725 380L1093 437V596L725 573Z" fill="#495849" />
+    <path d="M100 309L458 345V635L100 662Z" fill={`url(#${id}-facade)`} />
+    <path d="M715 349L1103 414V654L715 629Z" fill={`url(#${id}-facade)`} />
+    <path d="M113 343L451 374V567L113 586Z" fill={`url(#${id}-recess)`} />
+    <path d="M725 380L1093 437V596L725 573Z" fill={`url(#${id}-recess)`} />
+    {/* Deep window bays, balcony slabs and receding mullions. */}
+    {Array.from({length: 12}, (_, i) => {
+      const x = 128+i*26, r = 738+i*28;
+      return <g key={i} fill="#b8b59d" opacity=".85">
+        <path d={`M${x} ${380+i*2.3}l7 1v47l-7 1ZM${x} ${466+i*1.1}l7 1v53l-7 1Z`}/>
+        <path d={`M${r} ${412+i*4}l7 1v45l-7 -1ZM${r} ${490+i*3}l7 1v49l-7 -1Z`}/>
+      </g>;
+    })}
+    <path d="M108 369L453 397V407L108 380ZM108 460L453 479V489L108 472ZM720 406L1098 459V469L720 416ZM720 487L1098 529V539L720 497Z" fill="#393f36" opacity=".55"/>
     {[0, 1, 2].map(row => <g key={row}>
       <path d={`M108 ${356 + row * 91}L453 ${385 + row * 82}V${397 + row * 82}L108 ${369 + row * 91}Z`} fill={cream} />
       <path d={`M720 ${395 + row * 81}L1098 ${450 + row * 70}V${459 + row * 70}L720 ${406 + row * 81}Z`} fill={cream} />
@@ -67,7 +80,17 @@ export function UGMEditorialIllustration() {
     <path d="M414 324L695 356V651L414 659Z" fill="#eee7cc" />
     <path d="M414 324L447 305L727 343L695 356Z" fill="#f5eed7" />
     <path d="M407 319L447 299L732 337L695 351Z" fill="#a65b43" />
-    <path d="M424 362L684 390V554L424 540Z" fill="#454c3d" />
+    <path d="M424 362L684 390V554L424 540Z" fill={`url(#${id}-facade)`} />
+    <path d="M424 362L684 390V407L424 379Z" fill="#756c56" opacity=".55"/>
+    {Array.from({length:6},(_,i)=>{
+      const x=448+i*38, y=446+i*3;
+      return <g key={i}>
+        <path d={`M${x} ${y+63}V${y+14}Q${x+9} ${y-11} ${x+18} ${y+14}V${y+64}Z`} fill="#514b3d"/>
+        <path d={`M${x+4} ${y+61}V${y+15}Q${x+11} ${y-1} ${x+15} ${y+15}`} stroke="#a99b7d" strokeWidth="2" fill="none"/>
+      </g>;
+    })}
+    <path d="M424 520L684 535V551L424 536Z" fill="#a66b51"/>
+    <path d="M424 524L684 539" stroke="#e7d5b5" strokeDasharray="2 4" strokeWidth="9"/>
     <path d="M424 442L684 465M424 451L684 474" stroke="#a1987f" strokeWidth="3" />
     {Array.from({ length: 7 }, (_, i) => {
       const x = 426 + i * 38;
@@ -77,8 +100,9 @@ export function UGMEditorialIllustration() {
         <path d={`M${x} ${y}V${y+170}H${x+13}V${y+2}Z`} fill="#f7f0d8" />
         <path d={`M${x+13} ${y+2}L${x+19} ${y+8}V${y+172}L${x+13} ${y+170}Z`} fill="#b1aa90" />
         <path d={`M${x-4} ${y-4}L${x+19} ${y-2}V${y+7}L${x-4} ${y+5}Z`} fill="#f7f0d8" />
-        <path d={`M${x+2} ${base}V${base-49}C${x+2} ${base-75} ${x+29} ${base-76} ${x+29} ${base-49}V${base-1}Z`} fill="#525440" />
-        <path d={`M${x-2} ${base}V${base-49}C${x-2} ${base-82} ${x+33} ${base-83} ${x+33} ${base-49}V${base-1}`} fill="none" stroke="#f7efd5" strokeWidth="6" />
+        <path d={`M${x+2} ${base}V${base-49}C${x+2} ${base-75} ${x+29} ${base-76} ${x+29} ${base-49}V${base-1}Z`} fill="#343e35" />
+        <path d={`M${x-2} ${base}V${base-49}C${x-2} ${base-82} ${x+33} ${base-83} ${x+33} ${base-49}V${base-1}`} fill="none" stroke="#f7efd5" strokeWidth="4" />
+        <path d={`M${x+3} ${base-2}V${base-49}Q${x+9} ${base-77} ${x+27} ${base-53}`} stroke="#9a9178" strokeWidth="3" fill="none"/>
         <path d={`M${x+9} ${base-3}V${base-43}M${x+24} ${base-3}V${base-43}`} stroke="#78785f" strokeWidth="1.3" />
       </g>;
     })}
@@ -145,21 +169,22 @@ function HiveTower({ x, top, width, floors, material, floorHeight = 88, planted 
     <path d={`M${x-baseWidth*.44} ${base+23}Q${x} ${base+40} ${x+baseWidth*.44} ${base+23}`} stroke="#a0b1a4" strokeWidth="3" fill="none" />
     {levels.map((height, i) => {
       const y = top + levels.slice(0,i).reduce((sum,h)=>sum+h,0);
-      const w = width * (1 - i * .032), h = height - 13;
+      const w = width * (1 - i * .032), h = height - 17;
       const l = x-w/2, r = x+w/2;
-      const arc = w * .095;
+      const arc = w * .145;
       return <g key={i}>
         <path d={`M${l+18} ${y+h-1}Q${x} ${y+h+arc+7} ${r-18} ${y+h-1}V${y+h+15}Q${x} ${y+h+arc+18} ${l+18} ${y+h+15}Z`} fill={rear?"#526255":"#2c3a31"} />
-        <path d={`M${l+14} ${y+7}C${l-4} ${y+15} ${l-5} ${y+h-15} ${l+13} ${y+h}C${l+w*.19} ${y+h+arc} ${r-w*.19} ${y+h+arc} ${r-13} ${y+h}C${r+5} ${y+h-15} ${r+4} ${y+15} ${r-14} ${y+7}Q${x} ${y+arc*.85+8} ${l+14} ${y+7}Z`} fill={`url(#${material})`} stroke={rear?"#7e8d7c":"#797965"} strokeWidth="1.3" />
+        <path d={`M${l+14} ${y+7}C${l-4} ${y+15} ${l-5} ${y+h-15} ${l+13} ${y+h}C${l+w*.19} ${y+h+arc} ${r-w*.19} ${y+h+arc} ${r-13} ${y+h}C${r+5} ${y+h-15} ${r+4} ${y+15} ${r-14} ${y+7}Q${x} ${y+arc*.85+8} ${l+14} ${y+7}Z`} fill={`url(#${material})`} stroke={rear?"#7e8d7c":"#797965"} strokeWidth=".75" />
         {/* Close-set relief ribs with heavier joints every fourth panel. */}
-        {Array.from({length:16},(_,line)=>{
-          const lineY = y+8+line*(h-10)/16;
-          const edge = 8+Math.abs(line-7.5)*.55;
+        {Array.from({length:13},(_,line)=>{
+          const lineY = y+8+line*(h-10)/13;
+          const edge = 8+Math.abs(line-6)*.85;
           return <g key={line}>
-            <path d={`M${l+edge} ${lineY}C${l+w*.18} ${lineY+arc} ${r-w*.18} ${lineY+arc} ${r-edge} ${lineY}`} stroke={rear?"#72816d":"#897d63"} strokeWidth={line%4===0?"1.8":".85"} fill="none" opacity={rear ? .5 : .8} />
-            <path d={`M${l+edge+1} ${lineY+1.8}C${l+w*.18} ${lineY+arc+1.8} ${r-w*.18} ${lineY+arc+1.8} ${r-edge-1} ${lineY+1.8}`} stroke="#faf1da" strokeWidth="1.15" fill="none" opacity={rear ? .32 : .7} />
+            <path d={`M${l+edge} ${lineY}C${l+w*.18} ${lineY+arc} ${r-w*.18} ${lineY+arc} ${r-edge} ${lineY}`} stroke={rear?"#72816d":"#897d63"} strokeWidth={line%4===0?"1.6":".7"} fill="none" opacity={rear ? .5 : .8} />
+            <path d={`M${l+edge+1} ${lineY+1.8}C${l+w*.18} ${lineY+arc+1.8} ${r-w*.18} ${lineY+arc+1.8} ${r-edge-1} ${lineY+1.8}`} stroke="#faf1da" strokeWidth="1.15" fill="none" opacity={rear ? .22 : .48} />
           </g>;
         })}
+        <path d={`M${l+12} ${y+8}Q${x} ${y+arc+8} ${r-12} ${y+8}L${r-8} ${y+17}Q${x} ${y+arc+17} ${l+8} ${y+17}Z`} fill="#4b4d40" opacity=".32"/>
         <path d={`M${l+9} ${y+h-4}Q${x} ${y+h+arc+3} ${r-9} ${y+h-4}`} stroke="#ece0c2" strokeWidth="3" fill="none" />
         <path d={`M${x-w*.27} ${y+19}V${y+h+arc*.6}M${x+w*.23} ${y+20}V${y+h+arc*.7}`} stroke="#6c705c" strokeWidth="1.1" opacity=".65" />
         <path d={`M${l+13} ${y+19}Q${l+2} ${y+h*.55} ${l+17} ${y+h-3}`} stroke="#fff2d5" strokeWidth="2.2" fill="none" opacity=".65" />
@@ -207,7 +232,8 @@ function HiveRainTree({ pattern }: { pattern: string }) {
     <path d={crown} fill="#365b44" />
     <path d="M1224 252C1176 237 1148 261 1121 279C1080 264 1054 294 1035 319C988 302 963 339 951 364C907 348 884 380 872 401C831 392 807 422 815 445C782 452 765 479 781 499C739 506 715 541 740 555C773 570 791 535 830 540C858 554 877 526 884 508C932 527 963 487 983 465C1032 485 1054 447 1068 426C1110 445 1155 421 1162 390C1202 405 1223 374 1215 346C1244 321 1240 276 1224 252Z" fill="#55794f" />
     <path d="M1203 268C1176 260 1142 286 1135 307C1104 291 1075 316 1068 339C1086 357 1110 337 1127 345C1150 356 1173 342 1178 325C1205 342 1221 298 1203 268ZM1019 354C994 349 971 375 970 393C938 380 914 402 920 425C941 441 970 423 980 408C1008 423 1043 394 1052 373C1040 360 1034 366 1019 354ZM886 445C856 430 835 457 839 477C807 466 782 492 791 510C814 524 834 497 849 504C873 520 905 488 907 468Z" fill="#829a66" opacity=".6" />
-    <path d={crown} fill={`url(#${pattern})`} />
+    <path d="M1176 287L1142 294L1110 313L1098 337L1067 327L1048 345L1050 362L1019 362L999 387L977 381L959 401L929 414L919 437L884 431L861 455L838 461L830 486L792 490L780 515L817 510L845 522L877 487L904 496L937 462L969 455L993 425L1022 430L1045 404L1080 399L1098 373L1131 369L1155 343L1182 340Z" fill="#a0ad75" opacity=".38"/>
+    <path d={crown} fill={`url(#${pattern})`} opacity=".55" />
     <g fill="none"><path d="M1096 560C1072 515 1020 476 972 455M1056 522C1015 512 963 539 897 557M1108 551C1132 502 1168 465 1201 451" stroke="#3b563b" strokeWidth="5" opacity=".65" /><path d="M775 546L826 515L880 478L957 431M889 438L938 398L993 380M1027 362L1086 325L1150 301M1004 493L1068 457L1122 408M1148 392L1191 357" stroke="#9dab7d" strokeWidth="1.5" opacity=".55" /></g>
     <path d="M1200 657C1163 641 1138 660 1130 681C1096 667 1067 687 1065 711C1026 707 1000 734 1011 759L1200 800Z" fill="#496d48" />
   </g>;
@@ -220,7 +246,7 @@ export function NTUEditorialIllustration() {
     <desc id={`${id}-desc`}>An editorial interpretation of the new NTU reference photograph: a tall central sandstone cylinder with a glazed crown and finely ribbed teaching rooms, shorter overlapping towers, recessed circulation shafts, and a broad rain tree framing the right side.</desc>
     <defs>
       <pattern id={`${id}-print`} width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".6" fill="#3b5551" opacity=".1" /></pattern>
-      <linearGradient id={`${id}-stone`} x1="0" y1="0" x2="1" y2=".08"><stop stopColor="#8e8a70" /><stop offset=".16" stopColor="#c9bea0" /><stop offset=".4" stopColor="#e4d7b9" /><stop offset=".67" stopColor="#cabc9a" /><stop offset="1" stopColor="#87866d" /></linearGradient>
+      <linearGradient id={`${id}-stone`} x1="0" y1="0" x2="1" y2=".08"><stop stopColor="#777466" /><stop offset=".16" stopColor="#c9bea0" /><stop offset=".4" stopColor="#e8dcc7" /><stop offset=".67" stopColor="#cabc9a" /><stop offset="1" stopColor="#6c6b5d" /></linearGradient>
       <linearGradient id={`${id}-rear`} x1="0" y1="0" x2="1" y2="0"><stop stopColor="#7d8a79" /><stop offset=".32" stopColor="#bdc4aa" /><stop offset=".65" stopColor="#b4b59a" /><stop offset="1" stopColor="#677e6e" /></linearGradient>
       <pattern id={`${id}-leaves`} width="37" height="29" patternUnits="userSpaceOnUse"><path d="M2 10Q0 3 8 2M21 24Q14 19 17 14" fill="none" stroke="#b0ba86" strokeWidth="1.5" opacity=".25" /><path d="M31 11Q24 8 26 2M8 28Q2 22 10 19" fill="none" stroke="#173e30" strokeWidth="1.7" opacity=".3" /></pattern>
     </defs>
@@ -238,14 +264,14 @@ export function NTUEditorialIllustration() {
     <HiveTower x={1115} top={236} width={214} floors={6} floorHeight={77} material={`${id}-rear`} rear crown="none" />
     <HiveTower x={1007} top={273} width={237} floors={5} floorHeight={83} material={`${id}-rear`} rear />
     <HiveTower x={771} top={252} width={183} floors={6} floorHeight={75} material={`${id}-rear`} rear crown="none" />
-    <HiveTower x={155} top={335} width={135} floors={5} floorHeight={76} material={`${id}-rear`} rear crown="none" />
-    <HiveTower x={214} top={300} width={177} floors={5} floorHeight={80} material={`${id}-rear`} rear crown="none" />
+    <HiveTower x={143} top={355} width={145} floors={5} floorHeight={76} material={`${id}-rear`} rear crown="none" />
+    <HiveTower x={223} top={310} width={188} floors={5} floorHeight={80} material={`${id}-rear`} rear crown="none" />
     <HiveRecess x={432} top={252} bottom={742} width={67} />
     <HiveRecess x={724} top={251} bottom={741} width={55} />
-    <HiveTower x={899} top={286} width={250} floors={5} floorHeight={82} material={`${id}-stone`} />
-    <HiveTower x={335} top={286} width={244} floors={5} floorHeight={83} material={`${id}-stone`} />
+    <HiveTower x={899} top={255} width={263} floors={5} floorHeight={92} material={`${id}-stone`} />
+    <HiveTower x={345} top={276} width={252} floors={5} floorHeight={83} material={`${id}-stone`} />
     {/* The tall, crowned central cylinder is the new composition's focal point. */}
-    <HiveTower x={607} top={161} width={252} floors={6} floorHeight={98} material={`${id}-stone`} crown="glazed" />
+    <HiveTower x={595} top={155} width={274} floors={6} floorHeight={98} material={`${id}-stone`} crown="glazed" />
     <g className="campus-greenery">
       <path d="M187 749C225 710 285 724 312 744C352 717 394 731 406 755L430 800H145Z" fill="#688153" />
       <path d="M565 755C596 717 647 723 669 746C696 723 735 729 751 757L770 800H552Z" fill="#506c47" />

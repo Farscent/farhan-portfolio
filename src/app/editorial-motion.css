@@ -14,8 +14,7 @@
   font-family: var(--font-editorial);
   letter-spacing: 0;
 }
-.section-caption { font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 10px; }
-.section-caption::before { content: ""; width: 18px; height: 3px; background: var(--blue); flex-shrink: 0; }
+.section-caption { font-size: 14px; font-weight: 500; margin-top: 8px; }
 .section-description { font-size: 16px; line-height: 1.6; }
 .section-heading h2 { font-weight: 720; text-wrap: balance; }
 .hero-greeting { font-weight: 450; }

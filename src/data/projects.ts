@@ -22,11 +22,14 @@ export type Visual =
   | "calories"
   | "interpolation"
   | "airflow"
-  | "simpleagent";
+  | "simpleagent"
+  | "geopolitics"
+  | "payments";
 export interface Project {
   slug: string;
   title: string;
   subtitle?: string;
+  contributors?: string[];
   category: Category;
   secondaryFocus: string;
   summary: string;
@@ -440,5 +443,55 @@ export const projects: Project[] = [
     "status": "Independent project · Synthetic data",
     "sourceReviewed": "2026-11-19",
     "secondaryFocus": "Data Warehousing & Business Intelligence"
+  },
+  {
+    slug: "geopolitical-news-usd-idr",
+    title: "Geopolitical News & USD/IDR Prediction",
+    category: "Machine Learning",
+    secondaryFocus: "Natural Language Processing / Financial Forecasting",
+    eyebrow: "Testing the predictive value of geopolitical headlines",
+    summary: "A collaborative NLP research project investigating whether geopolitical news headlines improve next-day USD/IDR exchange-rate direction forecasts using conventional text features, topic modeling, and FinBERT embeddings. The reported improvement was statistically inconclusive.",
+    problem: "Does geopolitical news add predictive information beyond recent exchange-rate history for the next JISDOR trading day?",
+    approach: [
+      "Collect CNBC historical headlines, clean and filter six geopolitical categories, then align publication timestamps to Bank Indonesia JISDOR observations using a configurable 15:00 WIB cutoff.",
+      "Extract keyword counts, financial sentiment and TF-IDF features with SVD dimensionality reduction.",
+      "Compare six LDA topics and frozen FinBERT embeddings reduced from 768 dimensions to 16 daily PCA components.",
+      "Use early feature fusion with price indicators and regularized logistic regression. Split chronologically into 825 training, 176 validation and 178 test days, purging one day at each boundary.",
+      "Compare baselines and ablations with accuracy, macro-F1, MCC, paired significance tests and error analysis."
+    ],
+    architecture: ["CNBC headlines + JISDOR rates", "Timestamp alignment", "Text features / LDA / FinBERT", "Training-window dimensionality reduction", "Early fusion + logistic regression", "Held-out evaluation"],
+    outcome: "Team Kopi MVR aligned 10,997 geopolitical headlines with 1,202 JISDOR observations. Across 178 held-out trading days, price-only accuracy was 54.5%, price + FinBERT was 57.3%, and the majority-class baseline was 57.9%. The 2.8 percentage-point difference had McNemar p = 0.499 (Holm-adjusted p = 1.00). The evidence did not support a reliable forecasting advantage.",
+    limitations: "The test sample is small, topics change over time, and headline-only CNBC coverage includes limited Indonesia-specific news. Large market moves were particularly difficult to predict. This is an academic forecasting experiment, with no demonstrated trading profitability.",
+    technologies: ["Python", "Scikit-learn", "FinBERT", "TF-IDF / SVD", "LDA", "PCA", "PyTorch", "Statistical testing"],
+    repositoryUrl: "https://github.com/Ricadamm/NLP-Project_Event-Prediction-Analyzing-Impact-on-Dollar-Exchange-Rates/tree/main",
+    contributors: ["Farhan Adiwidya Pradana", "Adam Rizky", "Muhammad Javier"],
+    image: "geopolitics",
+    featured: false,
+    status: "Academic research · Team Kopi MVR",
+    sourceReviewed: "2026-12-30"
+  },
+  {
+    slug: "payment-analytics-dashboard",
+    title: "Payment Analytics Dashboard",
+    category: "Data Analytics",
+    secondaryFocus: "Business Intelligence / Payment Performance",
+    eyebrow: "Consistent definitions for payment reporting",
+    summary: "A business intelligence reporting project developed during a RiseIT Consulting client engagement, using BigQuery SQL views and Looker Studio to analyze transaction outcomes, successful revenue, payment methods, and failure patterns.",
+    problem: "Payment reporting requires consistent transaction-level definitions across raw status values, package metadata, payment methods and reporting periods.",
+    approach: [
+      "Normalize payment statuses and methods, classify transaction outcomes and deduplicate package lookup metadata in a transaction-grain fact view.",
+      "Use Asia/Jakarta reporting dates and calculate successful revenue from successful transactions; define success rate against all transactions.",
+      "Create reporting views for monthly and overall KPIs, failure reason proxies, payment method performance, package revenue, and status and outcome distributions.",
+      "Generate a rolling six-calendar-month revenue view, including months without transactions, and connect the analytical views to Looker Studio."
+    ],
+    architecture: ["TiDB operational database", "Exported tables", "BigQuery raw dataset", "Transaction fact view", "Nine reporting views", "Looker Studio"],
+    outcome: "The public repository provides an anonymized transaction fact view and nine SQL reporting views, with optional synthetic records and an illustrative Looker Studio dashboard preview.",
+    limitations: "The repository is an anonymized implementation from a consulting engagement. All preview values and identifiers are fictional. No private client records or credentials are published, and no business performance improvement is claimed.",
+    technologies: ["Google BigQuery", "GoogleSQL", "Looker Studio", "SQL reporting views", "Transaction data modeling", "Data normalization"],
+    repositoryUrl: "https://github.com/Farscent/payment-analytics-dashboard",
+    image: "payments",
+    featured: false,
+    status: "RiseIT Consulting · Anonymized reporting",
+    sourceReviewed: "2026-12-30"
   }
 ];

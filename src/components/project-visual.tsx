@@ -2,6 +2,8 @@ import { useId } from "react";
 import type { Visual } from "@/data/projects";
 
 const descriptions: Record<Visual, string> = {
+  geopolitics: "Newsprint fragments pass through an abstract embedding field beside a USD/IDR time-series motif and Indonesian red-and-white reference.",
+  payments: "Payment streams converge into a transaction ledger, then diverge into outcome bands, method segments and a conceptual revenue series.",
   simpleagent: "A central conversation window connects through small rule-routing nodes to a sun-and-cloud weather branch and a restaurant FAQ document branch. A dotted return path and stacked notes evoke temporary session memory, not a generative language model.",
   interpolation: "A fragmented black-and-white pixel field resolves into an ordered intensity composition, with a blue straight segment and vermilion quadratic curve representing interpolation methods.",
   airflow: "Three source streams converge through a directed acyclic graph, a transformation stage, and quality checkpoints into a relational database. A conceptual map of toll-data processing.",
@@ -26,6 +28,55 @@ const orange = "#f26332";
 // Original vector print studies. Positions and forms are compositional, never measured data.
 function Artwork({ variant, pattern }: { variant: Visual; pattern: string }) {
   switch (variant) {
+    case "geopolitics":
+      return <>
+        <rect width="1000" height="640" fill="#e8e5dd" />
+        <circle cx="700" cy="285" r="240" fill={paper} />
+        <g transform="translate(85 90) rotate(-8 190 210)">
+          <rect x="15" y="18" width="370" height="430" fill={blue} />
+          <rect width="370" height="430" fill={paper} stroke={ink} strokeWidth="2" />
+          <path d="M25 26H345M25 88H345M25 229H345M186 244V397" stroke={ink} strokeWidth="2" />
+          <text x="25" y="69" fill={ink} fontSize="36" fontWeight="700">WORLD / NEWS</text>
+          <rect x="25" y="105" width="140" height="104" fill={blue} />
+          <g stroke={paper} strokeWidth="1.5" fill="none"><ellipse cx="95" cy="157" rx="53" ry="43"/><ellipse cx="95" cy="157" rx="26" ry="43"/><path d="M42 157H148M51 136H139M51 178H139M95 114V200"/></g>
+          {[0,1,2,3,4,5].map(i=><path key={i} d={`M184 ${113+i*17}H${345-i%3*24}M25 ${256+i*23}H${166-i%3*18}M205 ${256+i*23}H${345-i%2*22}`} stroke={ink} strokeWidth={i===0?5:2} />)}
+          <rect x="205" y="390" width="140" height="12" fill={orange}/>
+        </g>
+        <g stroke={blue} strokeWidth="1.5" opacity=".65" fill="none">
+          <path d="M420 182L565 145L692 220L805 140M420 320L565 145M420 320L590 375L692 220L805 350M590 375L805 350M692 220L890 246" />
+          {[0,1,2,3,4].map(i=><path key={i} d={`M${530+i*75} 104V410M490 ${125+i*60}H920`} opacity=".25"/>)}
+        </g>
+        {[[565,145],[692,220],[805,140],[590,375],[805,350],[890,246],[420,320],[420,182]].map(([x,y],i)=><circle key={i} cx={x} cy={y} r={i%3===0?15:8} fill={i%3===0?orange:blue} />)}
+        <rect x="478" y="442" width="430" height="132" fill={paper} stroke={ink} strokeWidth="2"/>
+        <path d="M502 548H885M502 475V548M502 512H885" stroke={ink} opacity=".3"/>
+        <path d="M510 525L550 491L590 522L640 495L682 536L730 493L772 518L815 481L880 506" stroke={blue} strokeWidth="4"/>
+        <text x="502" y="466" fill={ink} fontSize="14" fontWeight="700">USD / IDR</text>
+        <path d="M839 462H885V477H839Z" fill={orange}/><path d="M839 477H885V492H839Z" fill={paper}/>
+      </>;
+    case "payments":
+      return <>
+        <rect width="1000" height="640" fill="#dfe4d8" />
+        <path d="M0 0H380L265 640H0Z" fill={blue}/>
+        <g stroke={paper} fill="none" strokeWidth="12">
+          <path d="M65 155C180 155 224 287 405 287M65 285H405M65 415C180 415 224 287 405 287"/>
+        </g>
+        {[155,285,415].map((y,i)=><g key={y}><rect x="48" y={y-35} width="126" height="70" fill={paper}/><path d={`M65 ${y-10}H154M65 ${y+13}H${130+i*8}`} stroke={blue} strokeWidth="4"/><circle cx="154" cy={y+13} r="5" fill={orange}/></g>)}
+        <g transform="translate(344 185)">
+          <rect x="12" y="14" width="216" height="210" fill={ink}/>
+          <rect width="216" height="210" fill={paper} stroke={ink} strokeWidth="2"/>
+          <path d="M18 42H198M18 81H198M18 120H198M18 159H198M72 18V192M140 18V192" stroke={blue} strokeWidth="2"/>
+          <path d="M18 42H198M18 120H198" stroke={orange} strokeWidth="5"/>
+        </g>
+        <path d="M560 286C655 286 633 105 728 105H930" stroke={blue} strokeWidth="38"/>
+        <path d="M560 286H930" stroke={orange} strokeWidth="19"/>
+        <path d="M560 286C655 286 633 390 728 390H930" stroke={ink} strokeWidth="10"/>
+        <g fill={ink} fontSize="17" fontWeight="600"><text x="728" y="72">SUCCESS</text><text x="728" y="260">FAILURE</text><text x="728" y="369">OTHER</text></g>
+        <g transform="translate(310 454)"><path d="M0 120H600M0 0V120" stroke={ink} strokeWidth="2"/>
+          {[55,98,70,110,85,100].map((h,i)=><rect key={i} x={24+i*95} y={120-h} width="58" height={h} fill={i===3?orange:blue}/>)}
+          <path d="M53 52L148 15L243 40L338 5L433 36L528 16" stroke={ink} strokeWidth="3" fill="none"/>
+        </g>
+        <rect x="55" y="505" width="185" height="65" fill={`url(#${pattern})`} opacity=".7"/>
+      </>;
     case "simpleagent":
       return <>
         <rect width="1000" height="640" fill="#e8e5dd" />

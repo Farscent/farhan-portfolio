@@ -20,10 +20,8 @@ export function Projects() {
     <section className="section work-section" id="work">
       <div className="container">
         <SectionHeading
-          number="02"
-          label="Selected work"
           title="Things I’ve been building."
-          description="Thirteen projects spanning data engineering, analytics, machine learning, numerical methods, and AI & automation."
+          description="Data engineering, analytics, machine learning, numerical methods, and AI & automation."
         />
         <div className="project-toolbar">
           <div

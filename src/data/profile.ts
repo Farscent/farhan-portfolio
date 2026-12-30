@@ -4,7 +4,7 @@ export const profile = {
   identity:
     "Computer Science Undergraduate | Data Science, AI & Data Engineering | Technology & Business",
   university: "Universitas Gadjah Mada",
-  location: "Yogyakarta, Indonesia",
+  location: "Jakarta, Indonesia",
   email: "farhanadiwidya@gmail.com",
   github: "https://github.com/Farscent",
   linkedin: "https://www.linkedin.com/in/farhanadiwidya/",

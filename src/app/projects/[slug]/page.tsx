@@ -45,7 +45,7 @@ export default async function ProjectPage({
     name: project.title,
     description: project.summary,
     url: `${getSiteUrl()}/projects/${project.slug}`,
-    author: { "@type": "Person", name: profile.name },
+    author: project.contributors?.map(name => ({ "@type": "Person", name })) ?? { "@type": "Person", name: profile.name },
     codeRepository: project.repositoryUrl,
     keywords: project.technologies.join(", "),
   };
@@ -126,6 +126,7 @@ export default async function ProjectPage({
             <h2>{project.eyebrow}</h2>
             <p>{project.summary}</p>
             <p className="case-context">{project.status}</p>
+            {project.contributors && <p>Team contributors: {project.contributors.join(", ")}.</p>}
           </section>
           <section id="problem">
             <p className="eyebrow">02. The problem</p>

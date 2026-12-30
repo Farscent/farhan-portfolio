@@ -84,7 +84,7 @@ export default function Home() {
             <div className="hero-social-row">
               <SocialLinks />
               <span className="vertical-divider" />
-              <span><MapPin size={13} /> Yogyakarta, Indonesia</span>
+              <span><MapPin size={13} /> {profile.location}</span>
             </div>
             <p className="hero-learning-note">Usually learning something new.</p>
           </div>
@@ -102,8 +102,6 @@ export default function Home() {
       <section id="about" className="section about-section">
         <div className="container">
           <SectionHeading
-            number="01"
-            label="A little context"
             title="A little about me."
           />
           <div className="about-body">
@@ -175,8 +173,6 @@ export default function Home() {
       <section id="experience" className="section experience-section">
         <div className="container">
           <SectionHeading
-            number="03"
-            label="Experience & leadership"
             title="The teams I’ve worked with."
             description="Consulting projects, campus communities, and a fair amount of coordinating people."
           />
@@ -228,8 +224,6 @@ export default function Home() {
       <section id="education" className="section education-section">
         <div className="container">
           <SectionHeading
-            number="04"
-            label="Education"
             title="Where I’m learning."
           />
           <Education />
@@ -240,8 +234,6 @@ export default function Home() {
         <div className="container skills-layout">
           <div className="skills-intro">
             <SectionHeading
-              number="05"
-              label="My toolkit"
               title="What I work with."
             />
             <p>
@@ -273,7 +265,6 @@ export default function Home() {
       <section id="achievements" className="section achievements-section">
         <div className="container">
           <SectionHeading
-            number="06"
             label="Milestones & research"
             title="A few milestones."
           />
@@ -352,7 +343,7 @@ export default function Home() {
           <EditorialDivider />
           <Reveal>
             <div className="contact-top">
-              <p className="eyebrow">08. Say hello</p>
+              <p className="eyebrow">Correspondence</p>
               <span className="contact-symbol" aria-hidden="true"><MoveUpRight size={64} strokeWidth={1} /></span>
             </div>
             <h2>

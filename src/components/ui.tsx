@@ -95,8 +95,8 @@ export function SectionHeading({
   title,
   description,
 }: {
-  number: string;
-  label: string;
+  number?: string;
+  label?: string;
   title: ReactNode;
   description?: string;
 }) {
@@ -104,7 +104,7 @@ export function SectionHeading({
     <Reveal className="section-heading" kind="heading">
       <div>
         <h2>{title}</h2>
-        <p className="section-caption">{label}</p>
+        {label && <p className="section-caption">{label}</p>}
       </div>
       {description && <p className="section-description">{description}</p>}
     </Reveal>

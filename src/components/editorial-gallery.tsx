@@ -18,7 +18,7 @@ export function EditorialGallery({ selections }: { selections: Project[] }) {
   return (
     <section className="editorial-gallery" aria-labelledby="gallery-title">
       <div className="gallery-heading">
-        <div><h3 id="gallery-title">Other projects.</h3><p>More explorations in data, analytics, and machine learning.</p></div>
+        <div><h3 id="gallery-title">Other projects.</h3></div>
         <div className="gallery-controls" role="group" aria-label="Browse project illustrations">
           <button type="button" onClick={() => turn(-1)} aria-label="Previous project illustration" aria-controls="editorial-rail"><ArrowLeft size={20} /></button>
           <button type="button" onClick={() => turn(1)} aria-label="Next project illustration" aria-controls="editorial-rail"><ArrowRight size={20} /></button>
@@ -36,7 +36,7 @@ export function EditorialGallery({ selections }: { selections: Project[] }) {
               <div className="gallery-project-caption"><span><b className="project-number">{String(projects.indexOf(project) + 1).padStart(2, "0")}.</b> {project.category}</span><ArrowUpRight size={18} /><h4>{project.title}</h4></div>
             </Link>
             <p className="gallery-project-summary">{project.summary}</p>
-            <div className="tech-list">{project.technologies.map(tech => <span key={tech}>{tech}</span>)}</div>
+            <div className="tech-list">{project.technologies.slice(0, 4).map(tech => <span key={tech}>{tech}</span>)}</div>
             <div className="project-links">
               <a href={project.repositoryUrl} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} GitHub repository (opens in a new tab)`}><Github size={16} /> GitHub</a>
               {project.demoUrl && <a href={project.demoUrl} target="_blank" rel="noopener noreferrer">Live dashboard <ArrowUpRight size={14} /></a>}
