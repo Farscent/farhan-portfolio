@@ -1,7 +1,9 @@
 import { useId } from "react";
 import type { Visual } from "@/data/projects";
+import { FormulaOneArtwork } from "./formula-one-artwork";
 
 const descriptions: Record<Visual, string> = {
+  formula1: "A silver and muted teal open-wheel racing car viewed from above, crossing an abstract starting grid in a 2027 motorsport editorial composition.",
   geopolitics: "Newsprint fragments pass through an abstract embedding field beside a USD/IDR time-series motif and Indonesian red-and-white reference.",
   payments: "Payment streams converge into a transaction ledger, then diverge into outcome bands, method segments and a conceptual revenue series.",
   simpleagent: "A central conversation window connects through small rule-routing nodes to a sun-and-cloud weather branch and a restaurant FAQ document branch. A dotted return path and stacked notes evoke temporary session memory, not a generative language model.",
@@ -28,6 +30,8 @@ const orange = "#f26332";
 // Original vector print studies. Positions and forms are compositional, never measured data.
 function Artwork({ variant, pattern }: { variant: Visual; pattern: string }) {
   switch (variant) {
+    case "formula1":
+      return <FormulaOneArtwork pattern={pattern} />;
     case "geopolitics":
       return <>
         <rect width="1000" height="640" fill="#e8e5dd" />

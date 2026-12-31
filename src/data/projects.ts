@@ -23,12 +23,16 @@ export type Visual =
   | "interpolation"
   | "airflow"
   | "simpleagent"
+  | "formula1"
   | "geopolitics"
   | "payments";
 export interface Project {
   slug: string;
   title: string;
   subtitle?: string;
+  fullTitle?: string;
+  overview?: string;
+  predictedStandings?: { driver: string; constructor: string; points: number }[];
   contributors?: string[];
   category: Category;
   secondaryFocus: string;
@@ -97,6 +101,57 @@ export const projects: Project[] = [
     featured: true,
     status: "Rule-based assistant · Local learning project",
     sourceReviewed: "2026-11-29"
+  },
+  {
+    slug: "f1-2027-wdc-prediction",
+    title: "F1 2027 WDC Prediction",
+    fullTitle: "Formula 1 — 2027 World Drivers' Championship Prediction",
+    category: "Machine Learning",
+    secondaryFocus: "Sports Analytics / Predictive Modeling",
+    eyebrow: "The science of speed",
+    summary: "A motorsport data science project using historical Formula 1 race results, driver performance, and constructor competitiveness to predict the 2027 World Drivers' Championship standings through Ridge regression.",
+    overview: "This exploratory project brings together my interest in Formula 1 and data science. The dataset contains 3,964 driver-race records across 196 Grands Prix from nine seasons (2018–2026), collected through the Jolpica F1 API. Race results support exploratory analysis of driver performance, starting and finishing positions, consistency, and constructor competitiveness.",
+    problem: "How much can previous-season driver and constructor performance tell us about championship points in the following season?",
+    approach: [
+      "Collect paginated Grand Prix results through the Jolpica F1 API, validate unique driver-race records, and assemble the historical dataset.",
+      "Explore starting and finishing positions, driver and constructor performance, and relationships between race results.",
+      "Engineer season-level averages, win and podium rates, finishing-position consistency, and participation rates. Shift historical features to the previous season for forward-looking predictions.",
+      "The saved Ridge regression pipeline uses eight features: prior driver average points, average grid, finishing-position standard deviation, participation rate, prior constructor average points and grid, and two missing-history indicators. It applies median imputation and standard scaling before Ridge regression.",
+      "Estimate points per race weekend for the assumed 2027 driver lineup, clip negative estimates to zero, multiply by 24 assumed weekends, and rank the 22 drivers."
+    ],
+    architecture: ["Historical race results", "Data cleaning", "Exploratory analysis", "Season-level feature engineering", "Ridge regression", "Predicted championship standings"],
+    outcome: "The saved model ranks Kimi Antonelli first in its exploratory 2027 championship forecast. The predicted standings assume 24 race weekends and the constructor assignments in the saved CSV.",
+    limitations: "Car development, regulation changes, driver transfers, mechanical reliability, race incidents, and changing sprint schedules can substantially alter championship outcomes. The regression estimates do not enforce a shared championship points budget or represent championship-winning probabilities. The notebook's 2026 evaluation missed the actual champion, illustrating the uncertainty of historical-performance forecasts. This is a static, exploratory learning experiment.",
+    technologies: ["Python", "Pandas", "Scikit-learn", "Ridge Regression", "NumPy", "Matplotlib", "Seaborn", "Jupyter Notebook", "Jolpica F1 API", "Joblib"],
+    repositoryUrl: "https://github.com/Farscent/f1-2027-wdc-prediction",
+    image: "formula1",
+    featured: true,
+    status: "Exploratory motorsport study",
+    sourceReviewed: "2026-12-31",
+    predictedStandings: [
+      {"driver": "Kimi Antonelli", "constructor": "Mercedes", "points": 376.84},
+      {"driver": "George Russell", "constructor": "Mercedes", "points": 309.33},
+      {"driver": "Max Verstappen", "constructor": "Red Bull", "points": 275.14},
+      {"driver": "Lewis Hamilton", "constructor": "Ferrari", "points": 273.33},
+      {"driver": "Charles Leclerc", "constructor": "Ferrari", "points": 259.94},
+      {"driver": "Lando Norris", "constructor": "McLaren", "points": 255.82},
+      {"driver": "Oscar Piastri", "constructor": "McLaren", "points": 224.14},
+      {"driver": "Isack Hadjar", "constructor": "Red Bull", "points": 197.88},
+      {"driver": "Liam Lawson", "constructor": "RB", "points": 97.99},
+      {"driver": "Pierre Gasly", "constructor": "Alpine", "points": 76.18},
+      {"driver": "Arvid Lindblad", "constructor": "RB", "points": 74.21},
+      {"driver": "Franco Colapinto", "constructor": "Alpine", "points": 63.73},
+      {"driver": "Nico Hülkenberg", "constructor": "Audi", "points": 42.34},
+      {"driver": "Gabriel Bortoleto", "constructor": "Audi", "points": 40.51},
+      {"driver": "Oliver Bearman", "constructor": "Haas", "points": 24.43},
+      {"driver": "Carlos Sainz", "constructor": "Williams", "points": 9.59},
+      {"driver": "Alexander Albon", "constructor": "Williams", "points": 5.81},
+      {"driver": "Lance Stroll", "constructor": "Aston Martin", "points": 0.0},
+      {"driver": "Fernando Alonso", "constructor": "Aston Martin", "points": 0.0},
+      {"driver": "Rafael Câmara", "constructor": "Haas", "points": 0.0},
+      {"driver": "Sergio Pérez", "constructor": "Cadillac", "points": 0.0},
+      {"driver": "Valtteri Bottas", "constructor": "Cadillac", "points": 0.0},
+    ],
   },
   {
     "slug": "regional-fiscal-analytics",
@@ -243,7 +298,7 @@ export const projects: Project[] = [
     ],
     "repositoryUrl": "https://github.com/Farscent/Classifying-and-Clustering-Productive-Study-Cafes-in-Yogyakarta",
     "image": "cafes",
-    "featured": true,
+    "featured": false,
     "status": "Data science study",
     "sourceReviewed": "2026-11-19",
     "secondaryFocus": "Clustering & Recommendation Analysis"

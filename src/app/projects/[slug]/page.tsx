@@ -19,11 +19,11 @@ export async function generateMetadata({
   const project = projects.find((item) => item.slug === slug);
   if (!project) return {};
   return {
-    title: project.title,
+    title: project.fullTitle ?? project.title,
     description: project.summary,
     alternates: { canonical: `/projects/${slug}` },
     openGraph: {
-      title: project.title,
+      title: project.fullTitle ?? project.title,
       description: project.summary,
       url: `/projects/${slug}`,
     },
@@ -42,7 +42,7 @@ export default async function ProjectPage({
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "SoftwareSourceCode",
-    name: project.title,
+    name: project.fullTitle ?? project.title,
     description: project.summary,
     url: `${getSiteUrl()}/projects/${project.slug}`,
     author: project.contributors?.map(name => ({ "@type": "Person", name })) ?? { "@type": "Person", name: profile.name },
@@ -64,7 +64,7 @@ export default async function ProjectPage({
       <div className="case-header">
         <p className="eyebrow">{project.category} / {project.secondaryFocus}</p>
         <h1>
-          {project.title}
+          {project.fullTitle ?? project.title}
           <span className="blue">.</span>
         </h1>
         {project.subtitle && <p className="project-subtitle">{project.subtitle}</p>}
@@ -124,7 +124,7 @@ export default async function ProjectPage({
           <section id="overview">
             <p className="eyebrow">01. Overview</p>
             <h2>{project.eyebrow}</h2>
-            <p>{project.summary}</p>
+            <p>{project.overview ?? project.summary}</p>
             <p className="case-context">{project.status}</p>
             {project.contributors && <p>Team contributors: {project.contributors.join(", ")}.</p>}
           </section>
@@ -158,6 +158,35 @@ export default async function ProjectPage({
             <p className="eyebrow">05. Outcomes & reflection</p>
             <h2>Results and limitations</h2>
             <p>{project.outcome}</p>
+            {project.predictedStandings && (
+              <div className="prediction-results">
+                <h3>Predicted top five</h3>
+                <p>Estimated championship points over 24 assumed race weekends, rounded to the nearest point.</p>
+                <ol className="prediction-bars">
+                  {project.predictedStandings.slice(0, 5).map((driver) => (
+                    <li key={driver.driver}>
+                      <div><span>{driver.driver} <small>{driver.constructor}</small></span><strong>{Math.round(driver.points)}</strong></div>
+                      <span className="prediction-track" aria-hidden="true">
+                        <span style={{ width: `${driver.points / project.predictedStandings![0].points * 100}%` }} />
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+                <details className="prediction-table">
+                  <summary>Full predicted standings ({project.predictedStandings.length} drivers)</summary>
+                  <table>
+                    <caption>Saved model estimates, rounded to two decimal places</caption>
+                    <thead><tr><th scope="col">Pos.</th><th scope="col">Driver</th><th scope="col">Constructor</th><th scope="col">Points</th></tr></thead>
+                    <tbody>
+                      {project.predictedStandings.map((driver, index) => (
+                        <tr key={driver.driver}><td>{index + 1}</td><th scope="row">{driver.driver}</th><td>{driver.constructor}</td><td>{driver.points.toFixed(2)}</td></tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </details>
+                <a className="source-note" href={`${project.repositoryUrl}/blob/main/2027_WDC_Prediction.csv`} target="_blank" rel="noopener noreferrer">Source: saved prediction CSV <ArrowUpRight size={14} /></a>
+              </div>
+            )}
             <div className="limitations">
               <h3>Scope & limitations</h3>
               <p>{project.limitations}</p>
