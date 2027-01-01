@@ -20,8 +20,7 @@ export function Projects() {
     <section className="section work-section" id="work">
       <div className="container">
         <SectionHeading
-          title="Things I’ve been building."
-          description="Data engineering, analytics, machine learning, numerical methods, and AI & automation."
+          title="Projects"
         />
         <div className="project-toolbar">
           <div
@@ -41,7 +40,7 @@ export function Projects() {
             ))}
           </div>
           <span className="project-count" aria-live="polite">
-            {String(filtered.length).padStart(2, "0")} projects
+            {filtered.length} {filtered.length === 1 ? "project" : "projects"}
           </span>
         </div>
         <motion.div
@@ -68,13 +67,6 @@ export function Projects() {
                 <div className="project-editorial-copy">
                   <div className="project-meta">
                     <span>
-                      <b className="project-number">
-                        {String(projects.indexOf(project) + 1).padStart(
-                          2,
-                          "0",
-                        )}
-                        .
-                      </b>{" "}
                       {project.category}
                     </span>
                     <span>{project.status.replace("Local MVP", "Local prototype")}</span>

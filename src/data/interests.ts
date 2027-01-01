@@ -1,16 +1,14 @@
 export const interests = [
   {
     id: "anime",
-    label: "Stories, worlds & a little escapism",
     title: "Anime & Storytelling",
     description:
-      "I love anime, from its storytelling and character development to the creativity behind its worlds. It’s one of my favorite ways to unwind and find inspiration.",
+      "I'm drawn to anime for its storytelling, character development, and the imagination behind its worlds. It's one of my favorite ways to unwind, explore different perspectives, and find creative inspiration.",
   },
   {
     id: "automotive",
-    label: "Design, engineering & culture",
-    title: "Cars & Automotive Culture",
+    title: "Automotive & Motorsport",
     description:
-      "I’ve always been fascinated by cars, from their design and engineering to the culture surrounding them. I love how performance, aesthetics, and technology come together in automotive design.",
+      "From road cars to Formula 1, I've always been fascinated by automotive design, engineering, and the pursuit of performance. I enjoy following motorsport and exploring how technology, strategy, and human skill come together on the racetrack.",
   },
 ] as const;

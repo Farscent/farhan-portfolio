@@ -60,7 +60,7 @@ export const projects: Project[] = [
     category: "Data Engineering",
     secondaryFocus: "Workflow Orchestration / Data Integration",
     eyebrow: "Three formats, one analytical table",
-    summary: "A data engineering project orchestrating toll transaction ETL workflows using Apache Airflow, integrating multi-format extraction, data quality validation, and SQLite-based analytical storage.",
+    summary: "An Airflow DAG brings toll records from CSV, TSV and fixed-width files into one SQLite table. It checks row counts and shared fields before combining the records.",
     problem: "Vehicle, toll plaza, and payment details are spread across CSV, TSV, and fixed-width files. These records need to match correctly before they can form a reliable table for SQL analysis.",
     approach: [
       "Orchestrate nine processing tasks with an Apache Airflow DAG and three parallel extraction branches.",
@@ -83,7 +83,7 @@ export const projects: Project[] = [
     category: "AI & Automation",
     secondaryFocus: "Natural Language Processing / Multi-Agent Systems",
     eyebrow: "One conversation, specialized sources",
-    summary: "A rule-based multi-agent assistant combining natural-language routing, document retrieval, weather API integration, and session memory in an interactive Streamlit application.",
+    summary: "The Daily Dish routes questions to a document search or a weather API using a set of rules. It keeps track of the conversation within each Streamlit session.",
     problem: "How can understandable Python rules route natural-language questions to specialized weather and restaurant components, retrieve relevant information, and retain useful context for follow-up questions?",
     approach: [
       "Normalize queries and apply rule-based routing to specialized weather and restaurant agents, with clarification for unsupported or ambiguous questions.",
@@ -109,7 +109,7 @@ export const projects: Project[] = [
     category: "Machine Learning",
     secondaryFocus: "Sports Analytics / Predictive Modeling",
     eyebrow: "The science of speed",
-    summary: "A motorsport data science project using historical Formula 1 race results, driver performance, and constructor competitiveness to predict the 2027 World Drivers' Championship standings through Ridge regression.",
+    summary: "How might the 2027 drivers’ standings look? This Ridge regression model draws on past Formula 1 results, driver performance and constructor competitiveness.",
     overview: "This exploratory project brings together my interest in Formula 1 and data science. The dataset contains 3,964 driver-race records across 196 Grands Prix from nine seasons (2018–2026), collected through the Jolpica F1 API. Race results support exploratory analysis of driver performance, starting and finishing positions, consistency, and constructor competitiveness.",
     problem: "How much can previous-season driver and constructor performance tell us about championship points in the following season?",
     approach: [
@@ -158,7 +158,7 @@ export const projects: Project[] = [
     "title": "TECHFEST 2025 — Regional Fiscal Analytics",
     "category": "Data Analytics",
     "eyebrow": "Evidence for a nuanced policy conversation",
-    "summary": "A First Place team study at TECHFEST 2025 examining regional fiscal transfers and human development across Indonesian provinces.",
+    "summary": "Our team examined fiscal transfers and human development across Indonesian provinces. The study took first place at TECHFEST 2025.",
     "problem": "How do regional transfer realization, population, poverty, and economic conditions relate to differences in human development across provinces?",
     "approach": [
       "Clean numeric formats and impute missing values by island group.",
@@ -195,7 +195,7 @@ export const projects: Project[] = [
     "title": "Maternal Health Risk Prediction",
     "category": "Machine Learning",
     "eyebrow": "Interpretable models. Thoughtful decisions.",
-    "summary": "An academic decision-support study in R exploring interpretable maternal health risk screening with Logistic Regression and CART.",
+    "summary": "This academic study compares logistic regression and CART in R to explore how to explain maternal health risk classifications.",
     "problem": "Resource-limited healthcare settings need ways to prioritize patients for review using routinely collected maternal health indicators.",
     "approach": [
       "Clean maternal-health records and inspect missing, duplicate, and physiologically implausible values.",
@@ -234,7 +234,7 @@ export const projects: Project[] = [
     "title": "Employee Attrition Prediction",
     "category": "Machine Learning",
     "eyebrow": "Beyond accuracy, toward useful evaluation",
-    "summary": "An academic predictive modeling project exploring employee attrition through feature engineering, classification pipelines, and rigorous model evaluation.",
+    "summary": "This academic study explores employee attrition by engineering features, building classification pipelines and evaluating their predictions.",
     "problem": "Can classification models identify attrition cases more usefully than a majority-class baseline on a small, course-modified HR dataset?",
     "approach": [
       "Explore development-data distributions and class balance, then engineer ratio and interaction features.",

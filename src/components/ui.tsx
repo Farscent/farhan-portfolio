@@ -31,6 +31,11 @@ export function Reveal({
   delay?: number;
   kind?: "text" | "image" | "heading";
 }) {
+  if (kind !== "image") return <div className={className}>{children}</div>;
+  return <ImageReveal className={className} delay={delay}>{children}</ImageReveal>;
+}
+
+function ImageReveal({ children, className, delay }: { children: ReactNode; className: string; delay: number }) {
   const reduced = useMotionPreference();
   const animation = useRef<Animation | null>(null);
   const entered = useRef(false);
@@ -41,22 +46,17 @@ export function Reveal({
   return (
     <motion.div
       className={className}
-      data-reveal={kind}
       initial={false}
       viewport={{ once: true, amount: 0.08 }}
       onViewportEnter={(entry) => {
         if (!entry || entered.current) return;
         entered.current = true;
-        (entry.target as HTMLElement).dataset.revealed = "true";
         if (reduced || window.matchMedia("(prefers-reduced-motion: reduce)").matches || !entry.target.animate) return;
         // The server renders visible content. Animate only after observation;
         // no hidden CSS state, timer, or animation completion is needed to read it.
-        const frames = kind === "image"
-          ? [{ opacity: 0.5, clipPath: "inset(0 0 10% 0)" }, { opacity: 1, clipPath: "inset(0)" }]
-          : [{ opacity: 0.25, transform: `translateY(${kind === "heading" ? 12 : 20}px)` }, { opacity: 1, transform: "translateY(0)" }];
-        animation.current = entry.target.animate(frames, {
-          duration: kind === "image" ? 620 : 480,
-          delay: Math.min(delay, 0.16) * 1000,
+        animation.current = entry.target.animate([{ opacity: 0.8 }, { opacity: 1 }], {
+          duration: 280,
+          delay: Math.min(delay, 0.08) * 1000,
           easing: "cubic-bezier(.16,1,.3,1)",
           fill: "backwards",
         });
@@ -73,13 +73,13 @@ export function HeroIntro({ children }: { children: ReactNode }) {
   useEffect(() => {
     const root = ref.current;
     if (!root || reduced || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const selectors = [".hero-greeting", "h1", ".hero-discipline, .hero-headline, .hero-description, .hero-personal", ".hero-photo", ".hero-buttons, .hero-social-row, .hero-learning-note"];
+    const selectors = [".hero-greeting", "h1", ".hero-discipline, .hero-headline, .hero-description", ".hero-photo", ".hero-buttons, .hero-social-row"];
     const animations = selectors.flatMap((selector, index) =>
       [...root.querySelectorAll(selector)].map(node => node.animate(
         index === 3
           ? [{ clipPath: "inset(0 0 7% 0)" }, { clipPath: "inset(0)" }]
-          : [{ opacity: 0.3, transform: `translateY(${index === 1 ? 14 : 10}px)` }, { opacity: 1, transform: "translateY(0)" }],
-        { duration: 500, delay: index * 65, easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" },
+          : [{ opacity: 0.3, transform: "translateY(6px)" }, { opacity: 1, transform: "translateY(0)" }],
+        { duration: 320, delay: index * 32, easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" },
       )),
     );
     return () => animations.forEach(animation => animation.cancel());

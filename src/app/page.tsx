@@ -66,16 +66,13 @@ export default function Home() {
               className="hero-portrait"
             />
             </div>
-            <figcaption><span>A face to the name</span><strong>{profile.name}</strong></figcaption>
+            <figcaption>Japan — Mount Fuji</figcaption>
           </figure>
           <div className="hero-copy">
             <p className="hero-headline">I build with data, think in systems, and enjoy the process.</p>
             <p className="hero-description">
               Computer Science student at <strong>Universitas Gadjah Mada</strong>, exploring data,
               artificial intelligence, and the intersection of technology and business.
-            </p>
-            <p className="hero-personal">
-              <a href="#beyond-code">My other interests?</a>
             </p>
             <div className="hero-buttons">
               <a className="button button-primary" href="#work">Explore my work <ArrowDownRight size={17} /></a>
@@ -86,14 +83,11 @@ export default function Home() {
               <span className="vertical-divider" />
               <span><MapPin size={13} /> {profile.location}</span>
             </div>
-            <p className="hero-learning-note">Usually learning something new.</p>
           </div>
         </HeroIntro>
         <div className="hero-bottom">
-          <span>Technology · Data · Business</span>
-          <a href="#about">
-            About me <ArrowDown size={14} />
-          </a>
+          <a href="#about">About me <ArrowDown size={14} /></a>
+          <a href="#beyond-code">Beyond the Code <ArrowDown size={14} /></a>
         </div>
       </section>
 
@@ -102,11 +96,10 @@ export default function Home() {
       <section id="about" className="section about-section">
         <div className="container">
           <SectionHeading
-            title="A little about me."
+            title="About me"
           />
           <div className="about-body">
             <Reveal className="about-statement">
-              <span className="about-margin-note">Personal notes</span>
               <p>
                 I like figuring out
                 <br />
@@ -139,19 +132,16 @@ export default function Home() {
                 title: "Technology",
                 graphic: "technology" as const,
                 text: "Data pipelines, machine learning, and AI. I like understanding the details, then putting them to work.",
-                label: "Build, test, learn",
               },
               {
                 title: "Business & strategy",
                 graphic: "strategy" as const,
                 text: "The question before the code: what does this need to do, and who needs it?",
-                label: "Start with the question",
               },
               {
                 title: "Leadership",
                 graphic: "leadership" as const,
                 text: "Planning the work, listening to the team, and helping everyone make progress together.",
-                label: "Good work is a team sport",
               },
             ].map((pillar, i) => (
               <Reveal key={pillar.title} delay={i * 0.08}>
@@ -161,7 +151,6 @@ export default function Home() {
                     <h3>{pillar.title}</h3>
                   </div>
                   <p>{pillar.text}</p>
-                  <span className="pillar-label">{pillar.label}</span>
                 </div>
               </Reveal>
             ))}
@@ -173,15 +162,22 @@ export default function Home() {
       <section id="experience" className="section experience-section">
         <div className="container">
           <SectionHeading
-            title="The teams I’ve worked with."
-            description="Consulting projects, campus communities, and a fair amount of coordinating people."
+            title="Experience"
           />
           <div className="timeline">
             {experience.map((item, i) => (
               <Reveal key={item.organization} delay={(i % 3) * 0.06}>
                 <article className="experience-row">
                   <div className="experience-period">
-                    <span>{item.period}</span>
+                    <span>
+                      {item.period}
+                      {item.periodNote && (
+                        <>
+                          <br />
+                          <small>{item.periodNote}</small>
+                        </>
+                      )}
+                    </span>
                     <span className="timeline-index">
                       {String(i + 1).padStart(2, "0")}
                     </span>
@@ -214,17 +210,13 @@ export default function Home() {
               </Reveal>
             ))}
           </div>
-          <p className="experience-note">
-            A mix of consulting, project-based contributions, and student
-            organization roles, with overlapping commitments.
-          </p>
         </div>
       </section>
 
       <section id="education" className="section education-section">
         <div className="container">
           <SectionHeading
-            title="Where I’m learning."
+            title="Education"
           />
           <Education />
         </div>
@@ -234,19 +226,14 @@ export default function Home() {
         <div className="container skills-layout">
           <div className="skills-intro">
             <SectionHeading
-              title="What I work with."
+              title="Tools & skills"
             />
-            <p>
-              Tools I use for data work, alongside the planning and people
-              skills that help a project come together.
-            </p>
           </div>
           <div className="skill-groups">
             {skills.map((group, i) => (
               <Reveal key={group.title} delay={i * 0.05}>
                 <div className="skill-group">
                   <div className="skill-group-heading">
-                    <span>0{i + 1}</span>
                     <h3>{group.title}</h3>
                   </div>
                   <ul className="skill-index">
@@ -265,13 +252,12 @@ export default function Home() {
       <section id="achievements" className="section achievements-section">
         <div className="container">
           <SectionHeading
-            label="Milestones & research"
-            title="A few milestones."
+            title="Achievements & research"
           />
           <div className="achievement-layout">
             <div className="awards-index">
               {achievements.map((item, index) => {
-                const rowClass = index < 2 ? "award-row award-major" : "award-row";
+                const rowClass = index === 0 ? "award-row award-major" : "award-row";
                 const content = <>
                     <span className="award-icon">
                       <EditorialMark kind={item.icon} />
@@ -288,7 +274,7 @@ export default function Home() {
                     {item.href ? (
                       <a className={rowClass} href={item.href} target="_blank" rel="noopener noreferrer">
                         {content}
-                        <ArrowUpRight size={19} />
+                        <ArrowUpRight size={18} aria-hidden="true" />
                       </a>
                     ) : (
                       <article className={rowClass}>{content}</article>
@@ -305,7 +291,6 @@ export default function Home() {
                   <ArrowUpRight size={23} />
                 </div>
                 <div className="research-print">
-                  <span className="research-folio">AI / Learning / Physics</span>
                   <ResearchArtwork />
                 </div>
                 <h3>
@@ -343,7 +328,6 @@ export default function Home() {
           <EditorialDivider />
           <Reveal>
             <div className="contact-top">
-              <p className="eyebrow">Correspondence</p>
               <span className="contact-symbol" aria-hidden="true"><MoveUpRight size={64} strokeWidth={1} /></span>
             </div>
             <h2>

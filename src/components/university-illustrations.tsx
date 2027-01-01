@@ -12,6 +12,8 @@ function Foliage({ x, y, scale = 1, fill = forest }: { x: number; y: number; sca
   return <g transform={`translate(${x} ${y}) scale(${scale})`}>
     <path d="M-76 33C-105 18-97-17-74-23C-87-51-56-76-35-66C-27-99 8-96 20-76C45-94 71-73 67-49C101-43 107-12 83 5C107 31 75 58 51 50C31 77-2 66-14 55C-43 73-76 62-76 33Z" fill={fill} />
     <path d="M-74 12Q-92-13-62-31L-49-54Q-23-60-14-40L-3-78Q24-84 31-49L57-57Q75-34 60-16L83-7Q89 18 65 26L29 17Q12 45-13 29L-39 45Q-65 43-74 12Z" fill="#85936a" opacity=".24"/>
+    <path d="M-75 34Q-54 27-51 5Q-27 22-16 9Q3 39 23 20Q56 34 85 7Q87 55 47 47Q31 71-12 52Q-53 70-75 34" fill="#173b34" opacity=".45" />
+    <path d="M-42 54Q-27 44-33 19M-32 37L-13 22M8 55L24 35L48 28" stroke="#b4ad87" strokeWidth="2" opacity=".5" fill="none" />
     <path d="M-63 26L-48 16L-37 25M-22-42L-11-53L0-43M26-18L39-30L49-22M45 36L55 25L67 30M-26 43L-15 33L-4 42" stroke="#c0c3a0" strokeWidth="3" opacity=".27" fill="none"/>
     <path d="M-70-16C-51-22-37-12-30 1M-39-58C-21-55-16-37-18-21M22-63C15-40 23-28 41-25M61-29C47-12 49 1 62 12M-59 31C-33 16-20 26-16 39M4 9C27-4 40 10 38 32" fill="none" stroke="#b0b79a" strokeWidth="2" opacity=".35" />
   </g>;
@@ -75,13 +77,17 @@ export function UGMEditorialIllustration() {
     <path d="M75 318L447 324L719 356L1130 423" stroke="#583d32" strokeWidth="6" fill="none" />
     <path d="M170 251L455 287M724 310L1109 397" stroke="#be7a5e" strokeWidth="5" />
 
+    <path d="M96 321L447 327V371L104 340ZM718 359L1101 420V445L718 392Z" fill="#483e32" opacity=".42" />
+    <path d="M694 353L766 374L741 637L694 644Z" fill="#33392f" opacity=".38" />
     {/* Projecting central colonnade, with a vaulted ground-floor arcade. */}
     <path d="M447 324L719 356V641L447 650Z" fill="#bcb9a1" />
     <path d="M414 324L695 356V651L414 659Z" fill="#eee7cc" />
     <path d="M414 324L447 305L727 343L695 356Z" fill="#f5eed7" />
     <path d="M407 319L447 299L732 337L695 351Z" fill="#a65b43" />
     <path d="M424 362L684 390V554L424 540Z" fill={`url(#${id}-facade)`} />
-    <path d="M424 362L684 390V407L424 379Z" fill="#756c56" opacity=".55"/>
+    <path d="M415 327L695 358V375L415 344Z" fill="#aea388" />
+    <path d="M424 362L684 390V424L424 397Z" fill="#514b3d" opacity=".62"/>
+    <path d="M421 349L688 379M421 354L688 384" fill="none" stroke="#c8bd9e" strokeWidth="2" />
     {Array.from({length:6},(_,i)=>{
       const x=448+i*38, y=446+i*3;
       return <g key={i}>
@@ -94,11 +100,13 @@ export function UGMEditorialIllustration() {
     <path d="M424 442L684 465M424 451L684 474" stroke="#a1987f" strokeWidth="3" />
     {Array.from({ length: 7 }, (_, i) => {
       const x = 426 + i * 38;
-      const y = 371 + i * 4;
+      const y = 355 + i * 4;
+      const foot = 542 + i * 2;
       const base = 644 - i * 1.3;
       return <g key={i}>
-        <path d={`M${x} ${y}V${y+170}H${x+13}V${y+2}Z`} fill="#f7f0d8" />
-        <path d={`M${x+13} ${y+2}L${x+19} ${y+8}V${y+172}L${x+13} ${y+170}Z`} fill="#b1aa90" />
+        <path d={`M${x+12} ${y+5}l18 16L${x+19} ${foot}h-7Z`} fill="#574737" opacity=".28" />
+        <path d={`M${x} ${y}V${foot}H${x+13}V${y+2}Z`} fill="#f7f0d8" />
+        <path d={`M${x+13} ${y+2}L${x+19} ${y+8}V${foot+2}L${x+13} ${foot}Z`} fill="#b1aa90" />
         <path d={`M${x-4} ${y-4}L${x+19} ${y-2}V${y+7}L${x-4} ${y+5}Z`} fill="#f7f0d8" />
         <path d={`M${x+2} ${base}V${base-49}C${x+2} ${base-75} ${x+29} ${base-76} ${x+29} ${base-49}V${base-1}Z`} fill="#343e35" />
         <path d={`M${x-2} ${base}V${base-49}C${x-2} ${base-82} ${x+33} ${base-83} ${x+33} ${base-49}V${base-1}`} fill="none" stroke="#f7efd5" strokeWidth="4" />
@@ -108,6 +116,7 @@ export function UGMEditorialIllustration() {
     })}
     <path d="M414 543L695 558V573L414 561Z" fill="#f4edd2" />
     <path d="M414 561L695 573" stroke="#a49b7e" strokeWidth="2" />
+    <path d="M416 647L695 639L723 651L397 663Z" fill="#454a3b" opacity=".55" />
     <path d="M412 655L699 646L747 668L376 680Z" fill="#a7aa98" />
     <path d="M403 663L708 654M393 669L722 660M382 675L735 666" stroke="#e4e2cc" strokeWidth="2" />
     <path d="M563 310V233M561 235H565" stroke="#67776c" strokeWidth="2" />
@@ -120,6 +129,7 @@ export function UGMEditorialIllustration() {
       <path d="M1026 668H1052L1059 677H1019Z" fill="#777b67" />
     </g>
     <g className="campus-greenery">
+      <path d="M0 683Q127 651 304 666L225 677L357 689Q174 708 0 700Z" fill="#2a483a" opacity=".45" />
       <path d="M85 700L97 388M99 495L39 432M96 464L156 399M216 687L224 500M224 569L190 529" stroke="#58614c" strokeWidth="13" fill="none" />
       <Foliage x={73} y={370} scale={1.8} /><Foliage x={13} y={472} scale={1.5} /><Foliage x={174} y={448} scale={1.2} fill="#41644b" />
       <Foliage x={209} y={516} scale={.8} /><Foliage x={1148} y={562} scale={1.05} />
@@ -160,7 +170,8 @@ function HiveTower({ x, top, width, floors, material, floorHeight = 88, planted 
   const base = top + levels.reduce((sum, height) => sum + height, 0);
   const baseWidth = width * (1 - (floors-1) * .032);
   return <g>
-    {/* The occupied ground floor is recessed beneath the projecting rooms. */}
+    {/* Set back the glazing behind the overhang of each concrete drum. */}
+    <path d={`M${x-width*.415} ${top+14}H${x+width*.415}L${x+baseWidth*.42} ${base+14}H${x-baseWidth*.42}Z`} fill={rear ? "#556757" : "#303a33"} />
     <path d={`M${x-baseWidth*.44} ${base-14}Q${x} ${base+10} ${x+baseWidth*.44} ${base-14}V${base+53}Q${x} ${base+70} ${x-baseWidth*.44} ${base+53}Z`} fill={rear?"#465c51":"#233b34"} />
     {[-.38,-.13,.14,.38].map((position,i)=><g key={i}>
       <path d={`M${x+baseWidth*position} ${base-6}V${base+59}`} stroke="#a7b3a5" strokeWidth="5" />
@@ -171,17 +182,20 @@ function HiveTower({ x, top, width, floors, material, floorHeight = 88, planted 
       const y = top + levels.slice(0,i).reduce((sum,h)=>sum+h,0);
       const w = width * (1 - i * .032), h = height - 17;
       const l = x-w/2, r = x+w/2;
-      const arc = w * .145;
+      // The visible underside flattens towards eye level.
+      const arc = w * (.17 - .08 * i / (floors - 1));
       return <g key={i}>
         <path d={`M${l+18} ${y+h-1}Q${x} ${y+h+arc+7} ${r-18} ${y+h-1}V${y+h+15}Q${x} ${y+h+arc+18} ${l+18} ${y+h+15}Z`} fill={rear?"#526255":"#2c3a31"} />
         <path d={`M${l+14} ${y+7}C${l-4} ${y+15} ${l-5} ${y+h-15} ${l+13} ${y+h}C${l+w*.19} ${y+h+arc} ${r-w*.19} ${y+h+arc} ${r-13} ${y+h}C${r+5} ${y+h-15} ${r+4} ${y+15} ${r-14} ${y+7}Q${x} ${y+arc*.85+8} ${l+14} ${y+7}Z`} fill={`url(#${material})`} stroke={rear?"#7e8d7c":"#797965"} strokeWidth=".75" />
+        <path d={`M${r-w*.24} ${y+arc*.4+8}Q${r-22} ${y+12} ${r-15} ${y+8}Q${r+8} ${y+h*.52} ${r-14} ${y+h}L${r-w*.27} ${y+h+arc*.58}Q${r-w*.15} ${y+h*.52} ${r-w*.24} ${y+arc*.4+8}Z`} fill="#39372f" opacity=".19" />
         {/* Close-set relief ribs with heavier joints every fourth panel. */}
         {Array.from({length:13},(_,line)=>{
           const lineY = y+8+line*(h-10)/13;
+          const relief = arc * (.58 + line * .035);
           const edge = 8+Math.abs(line-6)*.85;
           return <g key={line}>
-            <path d={`M${l+edge} ${lineY}C${l+w*.18} ${lineY+arc} ${r-w*.18} ${lineY+arc} ${r-edge} ${lineY}`} stroke={rear?"#72816d":"#897d63"} strokeWidth={line%4===0?"1.6":".7"} fill="none" opacity={rear ? .5 : .8} />
-            <path d={`M${l+edge+1} ${lineY+1.8}C${l+w*.18} ${lineY+arc+1.8} ${r-w*.18} ${lineY+arc+1.8} ${r-edge-1} ${lineY+1.8}`} stroke="#faf1da" strokeWidth="1.15" fill="none" opacity={rear ? .22 : .48} />
+            <path d={`M${l+edge} ${lineY}C${l+w*.18} ${lineY+relief} ${r-w*.18} ${lineY+relief} ${r-edge} ${lineY}`} stroke={rear?"#72816d":"#897d63"} strokeWidth={line%4===0?"1.6":".7"} fill="none" opacity={rear ? .5 : .8} />
+            <path d={`M${l+edge+1} ${lineY+1.8}C${l+w*.18} ${lineY+relief+1.8} ${r-w*.18} ${lineY+relief+1.8} ${r-edge-1} ${lineY+1.8}`} stroke="#faf1da" strokeWidth="1.15" fill="none" opacity={rear ? .22 : .48} />
           </g>;
         })}
         <path d={`M${l+12} ${y+8}Q${x} ${y+arc+8} ${r-12} ${y+8}L${r-8} ${y+17}Q${x} ${y+arc+17} ${l+8} ${y+17}Z`} fill="#4b4d40" opacity=".32"/>
@@ -269,14 +283,15 @@ export function NTUEditorialIllustration() {
     <HiveRecess x={432} top={252} bottom={742} width={67} />
     <HiveRecess x={724} top={251} bottom={741} width={55} />
     <HiveTower x={899} top={255} width={263} floors={5} floorHeight={92} material={`${id}-stone`} />
-    <HiveTower x={345} top={276} width={252} floors={5} floorHeight={83} material={`${id}-stone`} />
+    <HiveTower x={345} top={276} planted width={252} floors={5} floorHeight={83} material={`${id}-stone`} />
     {/* The tall, crowned central cylinder is the new composition's focal point. */}
-    <HiveTower x={595} top={155} width={274} floors={6} floorHeight={98} material={`${id}-stone`} crown="glazed" />
+    <HiveTower x={595} top={155} width={252} floors={6} floorHeight={98} material={`${id}-stone`} crown="glazed" />
     <g className="campus-greenery">
       <path d="M187 749C225 710 285 724 312 744C352 717 394 731 406 755L430 800H145Z" fill="#688153" />
       <path d="M565 755C596 717 647 723 669 746C696 723 735 729 751 757L770 800H552Z" fill="#506c47" />
       <path d="M572 754C608 734 631 739 650 750M670 750L716 746" stroke="#9eae7e" strokeWidth="2" fill="none" />
     </g>
+    <path d="M461 753Q547 743 649 756L810 775L528 770Z" fill="#283e35" opacity=".35" />
     <HiveRainTree pattern={`${id}-leaves`} />
     {/* Slim campus lamps provide human scale without competing with the tree. */}
     <g className="campus-atmosphere">

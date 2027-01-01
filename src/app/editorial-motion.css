@@ -16,47 +16,56 @@
 }
 .section-caption { font-size: 14px; font-weight: 500; margin-top: 8px; }
 .section-description { font-size: 16px; line-height: 1.6; }
-.section-heading h2 { font-weight: 720; text-wrap: balance; }
+.section-heading h2 { font-weight: 620; text-wrap: balance; }
 .hero-greeting { font-weight: 450; }
 .hero-portrait-frame { overflow: hidden; }
 .hero-portrait-frame .hero-portrait { display: block; }
 .hero-discipline { font-weight: 500; }
 .project-meta, .tech-list > span, .hero-photo figcaption { font-size: 13px; line-height: 1.5; }
 .project-meta > span:last-child { font-size: 13px; }
-.project-approach { color: var(--blue); font-size: 14px; }
-.project-summary { max-width: 68ch; line-height: 1.7; }
-.project-card h3 { text-wrap: balance; }
+.project-approach { color: var(--text); font-size: 14px; }
+.project-summary { max-width: 60ch; font-size: 16px; line-height: 1.7; }
+.project-card h3 { text-wrap: balance; font-weight: 600; }
 .award-row h3 { font-weight: 650; letter-spacing: -.025em; }
-.award-year { font-variant-numeric: tabular-nums; color: var(--blue); }
-/* V11: only the awards index receives more breathing room and clearer metadata. */
-.awards-index .award-row { position: relative; padding-block: 36px; align-items: flex-start; }
-.awards-index .award-icon { margin-top: 0; }
-.awards-index .award-row > svg:last-child { align-self: center; }
-.awards-index .award-year { font-size: 14px; line-height: 1.5; font-weight: 500; }
-.awards-index .award-row h3 { margin-top: 6px; line-height: 1.3; }
-.awards-index .award-row p { margin-top: 8px; font-size: 16px; line-height: 1.6; }
-.awards-index .award-detail { margin-top: 6px; font-size: 14px; line-height: 1.65; }
-.awards-index .award-major h3 { font-weight: 700; }
-.awards-index .award-major .award-icon { background: var(--blue-soft); }
-.awards-index .award-major::before { content: ""; position: absolute; left: 0; top: -1px; width: 40px; height: 2px; background: var(--blue); }
-.awards-index > div:nth-child(2) .award-major::before { background: var(--vermilion); }
-@media (hover: hover) {
-  .awards-index a.award-row:hover { background-color: color-mix(in srgb, var(--blue) 4%, transparent); }
+.award-year { font-variant-numeric: tabular-nums; color: var(--muted); }
+@media (min-width: 1100px) {
+  .awards-index { display: grid; align-self: stretch; }
+  .awards-index .award-row { height: 100%; }
 }
+.awards-index .award-row {
+  position: relative;
+  align-items: flex-start;
+  gap: 20px;
+  padding-block: 32px;
+  border-color: color-mix(in srgb, var(--text) 13%, transparent);
+}
+.awards-index .award-icon { width: 88px; height: 88px; color: var(--text); }
+.awards-index .award-icon svg { width: 100%; height: 100%; }
+.awards-index .award-year { display: block; font-size: 14px; line-height: 20px; }
+.awards-index .award-row h3 { margin-top: 4px; line-height: 1.24; text-wrap: pretty; font-size: clamp(21px, 1.7vw, 24px); font-weight: 600; }
+.awards-index .award-row p { margin-top: 8px; font-size: 16px; line-height: 1.5; text-wrap: pretty; }
+.awards-index .award-detail { margin-top: 4px; font-size: 14px; line-height: 1.55; text-wrap: pretty; }
+.awards-index .award-major h3 { font-size: clamp(23px, 1.9vw, 28px); }
+.awards-index .award-major .award-year { color: var(--blue); font-weight: 500; }
+.awards-index a.award-row > svg { position: absolute; right: 0; top: 32px; margin: 0; color: var(--blue); }
+.awards-index a.award-row:is(:hover, :focus-visible) h3 { color: var(--blue); }
+.awards-index a.award-row:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
 @media (prefers-reduced-motion: no-preference) {
-  .awards-index .editorial-mark { transition: transform .3s var(--ease-editorial); }
-  .awards-index a.award-row:is(:hover, :focus-visible) .editorial-mark { transform: translateY(-2px); }
+  .awards-index a.award-row h3 { transition: color .2s var(--ease-editorial); }
+  .awards-index a.award-row > svg { transition: transform .2s var(--ease-editorial); }
 }
-@media (max-width: 1000px) {
-  .awards-index .award-row { padding-block: 28px; }
+@media (max-width: 760px) {
+  .awards-index .award-row { padding-block: 24px; gap: 12px; overflow-wrap: anywhere; }
+  .awards-index .award-icon { width: 64px; height: 64px; }
+  .awards-index .award-row p { font-size: 15px; }
+  .awards-index a.award-row > svg { top: 24px; }
 }
 .experience-period, .education-details { font-variant-numeric: tabular-nums; }
 .experience-content > p, .education-note { line-height: 1.65; }
 .research-card { box-shadow: none; border-top-width: 1px; padding-top: 24px; }
 .research-card h3 { font-size: clamp(23px, 2.05vw, 29px); font-weight: 600; letter-spacing: -.025em; text-wrap: balance; }
-.research-print { margin: 18px -28px 24px; padding: 16px 20px 0; background: var(--blue-soft); border-block: 1px solid var(--line); overflow: hidden; }
-.research-folio { display: block; color: var(--blue); font-size: 13px; }
-.research-artwork { margin-top: 10px; margin-bottom: 0; }
+.research-print { margin: 20px -28px 24px; overflow: hidden; background: #c6d4e3; }
+.research-artwork { margin: 0; }
 .research-card > p { max-width: 65ch; }
 
 /* The sticky header changes once at the top edge, without a scroll listener. */
@@ -70,17 +79,11 @@
 .main-nav > a[aria-current] .active-dot { transform: scaleX(1); }
 .site-header::after { content: ""; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--blue); transform: scaleX(0); transform-origin: left; pointer-events: none; }
 
-/* Rules use their existing editorial alignments, with a single short draw. */
-.timeline .experience-row, .education-row { position: relative; }
-.timeline .experience-row::before, .education-row::before {
-  content: ""; position: absolute; top: -1px; left: 0; width: 100%; height: 1px;
-  background: var(--blue); transform: scaleX(0); transform-origin: left; opacity: .45;
-}
 .editorial-divider { margin-bottom: 22px; }
 .editorial-divider > span { display: block; height: 1px; background: var(--text); transform-origin: left; }
 
 .contact-section { position: relative; }
-.contact-top { align-items: center; margin-bottom: 4px; }
+.contact-top { justify-content: flex-end; align-items: center; margin-bottom: 4px; }
 .contact-top .eyebrow { font-family: var(--font-editorial); font-weight: 500; text-transform: none; }
 .contact-symbol { display: grid; place-items: center; width: 108px; height: 108px; border: 1px solid var(--blue); border-radius: 50%; color: var(--blue); position: relative; }
 .contact-symbol::before { content: ""; position: absolute; width: 17px; height: 17px; background: var(--vermilion); border: 4px solid var(--bg); border-radius: 50%; left: -7px; top: 38px; }
@@ -91,15 +94,10 @@
 @media (prefers-reduced-motion: no-preference) {
   .hero-portrait { transition: scale .5s var(--ease-editorial); }
   .hero-portrait-frame:hover .hero-portrait { scale: 1.025; }
-  [data-revealed="true"] .experience-row::before,
-  [data-revealed="true"] .education-row::before { animation: editorial-rule .65s var(--ease-editorial) both; }
-  .editorial-divider[data-revealed="true"] > span { animation: editorial-rule .65s var(--ease-editorial) both; }
-  .interest-illustration img { transition: transform .65s var(--ease-editorial); }
   .image-arrow svg, .project-links svg, .contact-email svg { transition: transform .3s var(--ease-editorial); }
   .project-image-link:is(:hover, :focus-visible) .image-arrow svg,
   .project-links a:hover svg, .contact-email:hover svg { transform: translate(2px, -2px); }
   @media (hover: hover) {
-    .interest-card:hover .interest-illustration img { transform: scale(1.025); }
     .profile-theme:hover .editorial-mark { transform: translateY(-3px); }
     .editorial-mark { transition: transform .4s var(--ease-editorial); }
   }
@@ -137,14 +135,13 @@
 @media (max-width: 760px) {
   .section-description { font-size: 15px; }
   .project-meta { gap: 8px 14px; }
-  .research-print { margin-inline: -22px; padding-inline: 18px; }
-  .research-card h3 { font-size: 25px; }
+  .research-print { margin-inline: -22px; }
+  .research-card h3 { font-size: clamp(20px, 5.6vw, 24px); }
   .contact-top { margin-bottom: 18px; }
   .contact-section h2 { font-size: clamp(40px, 10.5vw, 60px); }
   .site-header.is-scrolled .nav-shell { height: 60px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .site-header, .nav-shell, .active-dot, .editorial-mark, .interest-illustration img { transition: none; }
   .site-header::after { display: none; }
   .project-image-link:hover .project-visual > svg { transform: none; }
 }
@@ -158,13 +155,10 @@
   .university-logo:is(:hover, :focus-visible) img { transform: translateY(-2px) scale(1.06); }
 }
 #skills .skills-layout { display: block; }
-#skills .skills-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
-#skills .skills-intro > p { max-width: 48ch; margin: 0; padding-top: 8px; color: var(--muted); line-height: 1.7; }
 #skills .skill-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 0 64px; }
 #skills .skill-groups > div:last-child { grid-column: auto; }
 #skills .skill-group { border: 0; border-top: 1px solid var(--line); background: none; padding: 26px 0 30px; border-radius: 0; }
 #skills .skill-group-heading { display: flex; gap: 14px; margin: 0 0 16px; align-items: baseline; }
-#skills .skill-group-heading > span { display: inline; color: var(--blue); font: 13px var(--font-editorial); }
 #skills .skill-group-heading h3 { font-size: 18px; letter-spacing: -.02em; }
 .skill-index { display: flex; flex-wrap: wrap; list-style: none; padding: 0; margin: 0; gap: 8px 0; }
 .skill-index li { font-size: 14px; line-height: 1.6; color: var(--muted); }
@@ -190,18 +184,15 @@
 @media (min-width: 1001px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .hero-portrait-frame .hero-portrait { animation: portrait-depth linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
-    .interest-illustration img { animation: hobby-depth linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
   }
 }
 @keyframes portrait-depth { from { transform: scale(1.025) translateY(-6px); } to { transform: scale(1.025) translateY(6px); } }
-@keyframes hobby-depth { from { transform: scale(1.025) translateY(6px); } to { transform: scale(1.025) translateY(-6px); } }
 @media (max-width: 1000px) {
   .editorial-rail > li { flex-basis: 46%; }
 }
 @media (max-width: 760px) {
   #skills .skills-intro, #skills .skill-groups, .collaboration-skills { grid-template-columns: 1fr; gap: 16px; }
-  #skills .skills-intro > p { padding: 0; margin: -12px 0 24px; }
-  #skills .skill-groups { gap: 0; }
+    #skills .skill-groups { gap: 0; }
   .collaboration-skills { gap: 12px; }
   .gallery-heading { align-items: start; gap: 16px; }
   .gallery-heading h3 { font-size: 26px; }

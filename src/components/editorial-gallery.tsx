@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Github } from "lucide-react";
-import { projects, type Project } from "@/data/projects";
+import { type Project } from "@/data/projects";
 import { ProjectVisual } from "./project-visual";
 import { useMotionPreference } from "./ui";
 
@@ -13,12 +13,15 @@ export function EditorialGallery({ selections }: { selections: Project[] }) {
   function turn(direction: number) {
     const element = rail.current;
     if (!element) return;
-    element.scrollBy({ left: direction * (element.firstElementChild?.getBoundingClientRect().width ?? element.clientWidth) + direction * 24, behavior: reduced ? "instant" : "smooth" });
+    const [first, second] = element.children;
+    if (!second) return;
+    const step = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
+    element.scrollBy({ left: direction * step, behavior: reduced ? "instant" : "smooth" });
   }
   return (
     <section className="editorial-gallery" aria-labelledby="gallery-title">
       <div className="gallery-heading">
-        <div><h3 id="gallery-title">Other projects.</h3></div>
+        <div><h3 id="gallery-title">More projects</h3></div>
         <div className="gallery-controls" role="group" aria-label="Browse project illustrations">
           <button type="button" onClick={() => turn(-1)} aria-label="Previous project illustration" aria-controls="editorial-rail"><ArrowLeft size={20} /></button>
           <button type="button" onClick={() => turn(1)} aria-label="Next project illustration" aria-controls="editorial-rail"><ArrowRight size={20} /></button>
@@ -33,7 +36,7 @@ export function EditorialGallery({ selections }: { selections: Project[] }) {
           return <li key={project.slug}>
             <Link href={`/projects/${project.slug}`} className="gallery-project">
               <ProjectVisual variant={project.image} />
-              <div className="gallery-project-caption"><span><b className="project-number">{String(projects.indexOf(project) + 1).padStart(2, "0")}.</b> {project.category}</span><ArrowUpRight size={18} /><h4>{project.title}</h4></div>
+              <div className="gallery-project-caption"><span>{project.category}</span><ArrowUpRight size={18} /><h4>{project.title}</h4></div>
             </Link>
             <p className="gallery-project-summary">{project.summary}</p>
             <div className="tech-list">{project.technologies.slice(0, 4).map(tech => <span key={tech}>{tech}</span>)}</div>

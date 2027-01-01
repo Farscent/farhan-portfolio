@@ -4,7 +4,7 @@ interface Achievement {
   year: string;
   href?: string;
   detail?: string;
-  icon: "analytics" | "security" | "strategy" | "technology";
+  icon: "analytics" | "security" | "business" | "network" | "royale" | "capstone";
 }
 
 export const achievements: Achievement[] = [
@@ -17,7 +17,7 @@ export const achievements: Achievement[] = [
   },
   {
     title: "Honorable Mention Capstone Project DCSE Summer Course",
-    icon: "security",
+    icon: "capstone",
     context: "AUTOSIEM",
     year: "Aug 2025",
     href: "https://github.com/Farscent/AUTOSIEM",
@@ -28,14 +28,14 @@ export const achievements: Achievement[] = [
     context: "YED Universitas Indonesia Business Case Competition 2025",
     year: "Dec 2025",
     detail: "BEM FMIPA Universitas Indonesia",
-    icon: "strategy",
+    icon: "business",
   },
   {
     title: "Finalist",
     context: "Data Royale 2024",
     year: "Nov 2024",
     detail: "OmahTI UGM & Kotak Riset · Lab Sistem Cerdas, Department of Computer Science and Electronics, Universitas Gadjah Mada",
-    icon: "analytics",
+    icon: "royale",
   },
   {
     title: "Best Project",
@@ -49,7 +49,7 @@ export const achievements: Achievement[] = [
     context: "OemOem OmahTI · Data Science & Artificial Intelligence",
     year: "Aug 2024",
     detail: "OmahTI UGM · Universitas Gadjah Mada",
-    icon: "technology",
+    icon: "network",
   },
 ];
 export const research = {
